@@ -34,19 +34,32 @@
     
     <!-- Main Header-->
     <header class="main-header header-style-one">
+        <?php
+          $willies_logo = get_field("logo","option");
+          $willies_address = get_field("address","option");
+          $willies_email = get_field("email","option");
+          $willies_submit_property = get_field("submit_property","option");
+        ?>
         <!--Header Top-->
         <div class="header-top">
             <div class="auto-container">
                 <div class="inner-container clearfix">
                     <div class="top-left">
                         <ul class="contact-list clearfix">
-                            <li><i class="la la-home"></i> 256 Interior the good, New York</li>
-                            <li><i class="la la-envelope-o"></i><a href="#">Supportyou@Interiores.com</a></li>
+                            <?php if(isset($willies_address) && !empty($willies_address)) : ?>
+                            <?= $willies_address; ?>
+                            <?php endif; ?>
+
+                            <?php if(isset($willies_email) && !empty($willies_email)) : ?>
+                            <?=  $willies_email; ?>
+                            <?php endif; ?>
                         </ul>
                     </div>
+                    <?php if(isset($willies_submit_property) && !empty($willies_submit_property)) :?>
                     <div class="top-right">
-                        <div class="btn-box"><a href="<?php echo esc_url( home_url( '/admin/submit-property' ) ); ?>" class="theme-btn btn-style-four">Submit Property</a></div>
+                        <div class="btn-box"><a href="<?= $willies_submit_property["url"]; ?>" class="theme-btn btn-style-four"><?= $willies_submit_property["title"]; ?></a></div>
                     </div>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
@@ -58,7 +71,9 @@
                 <div class="auto-container">
                     <div class="inner-container clearfix">
                         <div class="logo-box">
-                            <div class="logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?php echo get_template_directory_uri(); ?>/assets/images/logo.png" alt="" title=""></a></div>
+                            <?php if(isset($willies_logo) && !empty($willies_logo)) : ?>
+                            <div class="logo"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><img src="<?= $willies_logo; ?>" alt="" title=""></a></div>
+                            <?php endif; ?>
                         </div>
 
                         <div class="nav-outer">
@@ -74,7 +89,7 @@
                                 <div class="collapse navbar-collapse clearfix" id="navbarSupportedContent">
                                     <?php
                                     wp_nav_menu( array(
-                                        'theme_location' => 'primary',
+                                        'theme_location' => 'menu-1',
                                         'menu_class'      => 'navigation clearfix',
                                         'container'       => false,
                                         'fallback_cb'     => false,
@@ -125,7 +140,7 @@
                         <div class="navbar-collapse show collapse clearfix">
                             <?php
                             wp_nav_menu( array(
-                                'theme_location' => 'primary',
+                                'theme_location' => 'menu-1',
                                 'menu_class'      => 'navigation clearfix',
                                 'container'       => false,
                                 'fallback_cb'     => false,
