@@ -21,10 +21,26 @@ get_header();
         <div class="rev_slider_wrapper fullwidthbanner-container"  id="rev_slider_one_wrapper" data-source="gallery">
             <div class="rev_slider fullwidthabanner" id="rev_slider_one" data-version="5.4.1">
                 <ul>
+                    <?php 
+                      $willie_slide__items = get_field("slide_item");
+                      if(!is_null($willie_slide__items)) : 
+                        $data_index = ["rs-1689","rs-1690"];
+                        $stt = 0;
+                        foreach($willie_slide__items as $slide) : 
+                        $willie_bg__image = !empty($slide["background_image"]) ? $slide["background_image"] : "";
+                        $willie_slide__title = !empty($slide["title"]) ? $slide["title"] : "";
+                        $willie_slide__meta = !empty($slide["description"]) ? $slide["description"] : "";
+                        $willie_slide__area = !empty($slide["area"]) ? $slide["area"] : "";
+                        $willie_slide__bedroom = !empty($slide["bedroom"]) ? $slide["bedroom"] : "";
+                        $willie_slide__kitchen = !empty($slide["kitchen"]) ? $slide["kitchen"] : "";
+                        $willie_slide__price = !empty($slide["price"]) ? $slide["price"] : "";
+                        $willie_slide__button = !empty($slide["contact_agent"]) ? $slide["contact_agent"] : "";
+                    
+                    ?>
                     <!-- Slide 1 -->
-                    <li data-description="Slide Description" data-easein="default" data-easeout="default" data-fsmasterspeed="1500" data-fsslotamount="7" data-fstransition="fade" data-hideafterloop="0" data-hideslideonmobile="off" data-index="rs-1689" data-masterspeed="default" data-param1="" data-param10="" data-param2="" data-param3="" data-param4="" data-param5="" data-param6="" data-param7="" data-param8="" data-param9="" data-rotate="0" data-saveperformance="off" data-slotamount="default" data-thumb="<?php echo $theme_uri; ?>/images/main-slider/image-2.jpg" data-title="Slide Title" data-transition="parallaxvertical">
+                    <li data-description="Slide Description" data-easein="default" data-easeout="default" data-fsmasterspeed="1500" data-fsslotamount="7" data-fstransition="fade" data-hideafterloop="0" data-hideslideonmobile="off" data-index="<?= $data_index[$stt]; ?>" data-masterspeed="default" data-param1="" data-param10="" data-param2="" data-param3="" data-param4="" data-param5="" data-param6="" data-param7="" data-param8="" data-param9="" data-rotate="0" data-saveperformance="off" data-slotamount="default" data-thumb="<?= $willie_bg__image; ?>" data-title="Slide Title" data-transition="parallaxvertical">
                         
-                        <img alt="" class="rev-slidebg" data-bgfit="cover" data-bgparallax="10" data-bgposition="center center" data-bgrepeat="no-repeat" data-kenburns="on" data-duration="10000" data-ease="Linear.easeNone" data-scalestart="100" data-scaleend="120" src="<?php echo $theme_uri; ?>/images/main-slider/image-1.jpg"> 
+                        <img alt="" class="rev-slidebg" data-bgfit="cover" data-bgparallax="10" data-bgposition="center center" data-bgrepeat="no-repeat" data-kenburns="on" data-duration="10000" data-ease="Linear.easeNone" data-scalestart="100" data-scaleend="120" src="<?= $willie_bg__image; ?>"> 
 
                         <div class="tp-caption" 
                         data-paddingbottom="[0,0,0,0]"
@@ -45,59 +61,28 @@ get_header();
                             <div class="content-box">
                                 <div class="inner-box">
                                     <div class="title-box">
-                                        <h3>Luxurious Home</h3>
-                                        <p>9658 Lorem Ave, San Diego, USA</p>
+                                        <h3><?= $willie_slide__title; ?></h3>
+                                        <p><?= $willie_slide__meta; ?></p>
                                     </div>
                                     <ul class="info-list">
-                                        <li><span>2340</span>Area Sq-ft</li>
-                                        <li><span>04</span>Bed Room</li>
-                                        <li><span>02</span>Kitchen</li>
+                                        <?= $willie_slide__area; ?>
+                                        <?= $willie_slide__bedroom; ?>
+                                        <?= $willie_slide__kitchen; ?>
                                     </ul>
-                                    <div class="price">$42, 201,00</div>
-                                    <div class="btn-box"><a href="agent-detail.html" class="theme-btn btn-style-one">CONTACT AGENT</a></div>
+                                    <div class="price"><?= $willie_slide__price ?></div>
+                                    <?php if(!is_null($willie_slide__button)) : ?>
+                                    <div class="btn-box"><a href="<?= $willie_slide__button['url']; ?>" class="theme-btn btn-style-one"><?= $willie_slide__button["title"]; ?></a></div>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                         </div>
                     </li>
+                    <?php $stt+=1; ?>
+                    <?php endforeach;?>
 
-                    <!-- Slide 1 -->
-                    <li data-description="Slide Description" data-easein="default" data-easeout="default" data-fsmasterspeed="1500" data-fsslotamount="7" data-fstransition="fade" data-hideafterloop="0" data-hideslideonmobile="off" data-index="rs-1690" data-masterspeed="default" data-param1="" data-param10="" data-param2="" data-param3="" data-param4="" data-param5="" data-param6="" data-param7="" data-param8="" data-param9="" data-rotate="0" data-saveperformance="off" data-slotamount="default" data-thumb="<?php echo $theme_uri; ?>/images/main-slider/image-2.jpg" data-title="Slide Title" data-transition="parallaxvertical">
-                        
-                        <img alt="" class="rev-slidebg" data-bgfit="cover" data-bgparallax="10" data-bgposition="center center" data-bgrepeat="no-repeat"  data-kenburns="on" data-duration="10000" data-ease="Linear.easeNone" data-scalestart="100" data-scaleend="120" src="<?php echo $theme_uri; ?>/images/main-slider/image-2.jpg"> 
+                <?php endif; ?> 
 
-                        <div class="tp-caption" 
-                        data-paddingbottom="[0,0,0,0]"
-                        data-paddingleft="[0,0,0,0]"
-                        data-paddingright="[0,0,0,0]"
-                        data-paddingtop="[0,0,0,0]"
-                        data-responsive_offset="on"
-                        data-type="text"
-                        data-height="none"
-                        data-whitespace="nowrap"
-                        data-width="auto"
-                        data-text-align="center"
-                        data-hoffset="['10','50','0','0']"
-                        data-voffset="['-20','-20','-20','-20']"
-                        data-x="['right','right','center','center']"
-                        data-y="['middle','middle','middle','middle']"
-                        data-frames='[{"delay":1500,"speed":1000,"frame":"0","from":"x:50px;opacity:0;","to":"o:1;","ease":"Power3.easeInOut"},{"delay":"wait","speed":300,"frame":"999","to":"x:50px;opacity:0;","ease":"Power3.easeInOut"}]'>
-                            <div class="content-box">
-                                <div class="inner-box">
-                                    <div class="title-box">
-                                        <h3>Luxurious Home</h3>
-                                        <p>9658 Lorem Ave, San Diego, USA</p>
-                                    </div>
-                                    <ul class="info-list">
-                                        <li><span>2340</span>Area Sq-ft</li>
-                                        <li><span>04</span>Bed Room</li>
-                                        <li><span>02</span>Kitchen</li>
-                                    </ul>
-                                    <div class="price">$42, 201,00</div>
-                                    <div class="btn-box"><a href="agent-detail.html" class="theme-btn btn-style-one">CONTACT AGENT</a></div>
-                                </div>
-                            </div>
-                        </div>
-                    </li>
+
                 </ul>
             </div>
         </div>
