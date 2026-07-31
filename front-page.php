@@ -403,64 +403,56 @@ get_header();
         <div class="auto-container">
             <div class="row">
                 <!-- Info Column -->
+                <?php
+                   $sub_title__about = get_field("sub_title__about");
+                   $title__about = get_field("title__about");
+                   $desc__about = get_field("desc__about");
+                   $column__about = get_field("column__about");
+                   $video__about = get_field("video__about");
+                
+                ?>
                 <div class="info-column col-xl-6 col-lg-12 col-md-12 col-sm-12">
                     <div class="inner-column">
                         <div class="sec-title light">
-                            <span class="title">THE BEST PLACE TO FIND THE HOUSE YOU WANT</span>
-                            <h2>WELL TO WILLIES REAL ESTATE</h2>
+                            <?php if(!empty($sub_title__about)) : ?>
+                            <span class="title"><?= $sub_title__about; ?></span>
+                            <?php endif; ?>
+                            <?php if(!empty($title__about)) : ?>
+                            <h2><?= $title__about; ?></h2>
+                            <?php endif; ?>
                         </div>
-
-                        <div class="text"><strong>WILLIES REAL ESTATE</strong> is the best place for elit, sed do eiusmod tempor dolor sit amet, conse ctetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et lorna aliquatd minimam, quis nostrud exercitation oris nisi ut aliquip ex ea. </div>
-
+                        <?php if(!empty($desc__about)) :  ?>
+                        <div class="text"><?= $desc__about; ?> </div>
+                        <?php endif; ?>
                         <div class="row features">
                             <!-- Feature Block -->
-                            <div class="feature-block col-lg-6 col-md-6 col-sm-12">
-                                <div class="inner-box">
-                                    <span class="icon flaticon-house-1"></span>
-                                    <h4><a href="about.html">Buy Property</a></h4>
-                                    <div class="text">We have the best properties Sale, Buy, and Rent Dealers.</div>
-                                </div>
-                            </div>
+                            <?php if(!is_null($column__about)) : ?>
+                                <?php foreach($column__about as $item) : ?>
+                                    <div class="feature-block col-lg-6 col-md-6 col-sm-12">
+                                        <div class="inner-box">
+                                            <?= $item["icon__about"]; ?>
+                                            <h4><a href="about.html"><?= $item["title__about"]; ?></a></h4>
+                                            <div class="text"><?= $item["meta__about"];  ?></div>
+                                        </div>
+                                    </div>
+                                <?php endforeach; ?>
+                            <?php endif; ?>
 
-                            <!-- Feature Block -->
-                            <div class="feature-block col-lg-6 col-md-6 col-sm-12">
-                                <div class="inner-box">
-                                    <span class="icon flaticon-rent"></span>
-                                    <h4><a href="about.html">REnt Property</a></h4>
-                                    <div class="text">We have the best properties Sale, Buy, and Rent Dealers.</div>
-                                </div>
-                            </div>
-
-                            <!-- Feature Block -->
-                            <div class="feature-block col-lg-6 col-md-6 col-sm-12">
-                                <div class="inner-box">
-                                    <span class="icon flaticon-house-5"></span>
-                                    <h4><a href="about.html">Real Estate Kit</a></h4>
-                                    <div class="text">We have the best properties Sale, Buy, and Rent Dealers.</div>
-                                </div>
-                            </div>
-
-                            <!-- Feature Block -->
-                            <div class="feature-block col-lg-6 col-md-6 col-sm-12">
-                                <div class="inner-box">
-                                    <span class="icon flaticon-apartment"></span>
-                                    <h4><a href="about.html">Sale Property</a></h4>
-                                    <div class="text">We have the best properties Sale, Buy, and Rent Dealers.</div>
-                                </div>
-                            </div>
                         </div>
                     </div>
                 </div>
 
                 <!-- Video Column -->
+                <?php if(!is_null($video__about)) :  ?>
                 <div class="video-column col-xl-6 col-lg-12 col-md-12 col-sm-12">
                     <div class="inner-column">
                         <div class="video-box">
-                            <figure class="image"><img src="<?php echo $theme_uri; ?>/images/resource/image-2.jpg" alt=""></figure>
-                            <a href="https://www.youtube.com/watch?v=Fvae8nxzVz4" class="play-now" data-fancybox="gallery" data-caption=""><i class="icon la la-play" aria-hidden="true"></i><span class="ripple"></span></a>
+                            <figure class="image"><img src="<?= $video__about["image__about"]; ?>" alt="property"></figure>
+                            <a href="<?= $video__about["video__about"]; ?>" class="play-now" data-fancybox="gallery" data-caption=""><i class="icon la la-play" aria-hidden="true"></i><span class="ripple"></span></a>
                         </div>
                     </div>
                 </div>
+                <?php endif; ?>
             </div>
         </div>
     </section>
