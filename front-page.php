@@ -461,77 +461,43 @@ get_header();
     <!--Popular Places Section-->
     <section class="popular-places-section">
         <div class="auto-container">
+            <?php 
+                $popular_places__subtitle = get_field("sub_title__places");
+                $popular_places__title = get_field("title__places");
+                $portfolio__places = get_field("porfolio__places");
+            
+            ?>
             <div class="sec-title">
-                <span class="title">FIND YOUR DREAM HOUSE IN YOUR CITY</span>
-                <h2>MOST POPULAR PLACES</h2>
+                <?php if(!empty($popular_places__subtitle)) : ?>
+                    <span class="title"><?= $popular_places__subtitle; ?></span>
+                <?php endif; ?>
+                <?php if(!empty($popular_places__title)) : ?>
+                    <h2><?= $popular_places__title; ?></h2>
+                <?php endif; ?>
             </div>
     
             <div class="masonry-items-container clearfix">
                 <!-- Portfolio Item -->
-                <div class="popular-item masonry-item medium-item">
-                    <div class="image-box">
-                        <figure class="image"><img src="<?php echo $theme_uri; ?>/images/gallery/1-1.jpg" alt=""></figure>
-                        <div class="info-box">
-                            <span class="category">Apartment</span>
-                            <h3 class="place"><a href="properties.html">New York City</a></h3>
-                            <div class="properties"><a href="properties.html">7 Properties</a></div>
-                            <div class="view-all"><a href="properties.html">View All</a></div>
+                <?php if(!is_null($portfolio__places)) : $stt = 1; ?>
+                    <?php foreach($portfolio__places as $item) : ?>
+                        <div class="popular-item masonry-item <?= (6 % $stt == 0) ? 'medium-item' : 'small-item'; ?>">
+                            <div class="image-box">
+                                <figure class="image"><img src="<?= $item["image"]; ?>" alt=""></figure>
+                                <div class="info-box">
+                                    <span class="category"><?= $item["title"]; ?></span>
+                                    <h3 class="place"><a href="properties.html"><?= $item["location"]; ?></a></h3>
+                                    <div class="properties"><a href="properties.html"><?= $item["properties_number"]; ?></a></div>
+                                    <?php if(!empty($item["view_all"])) : ?>
+                                        <div class="view-all"><a href="<?= $item["view_all"]["url"]; ?>"><?= $item["view_all"]["title"]; ?></a></div>
+                                    <?php endif; ?>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Portfolio Item -->
-                <div class="popular-item masonry-item medium-item">
-                    <div class="image-box">
-                        <figure class="image"><img src="<?php echo $theme_uri; ?>/images/gallery/1-2.jpg" alt=""></figure>
-                        <div class="info-box">
-                            <span class="category">House</span>
-                            <h3 class="place"><a href="properties.html">Los Angeles</a></h3>
-                            <div class="properties"><a href="properties.html">9 Properties</a></div>
-                            <div class="view-all"><a href="properties.html">View All</a></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Portfolio Item -->
-                <div class="popular-item masonry-item medium-item">
-                    <div class="image-box">
-                        <figure class="image"><img src="<?php echo $theme_uri; ?>/images/gallery/1-3.jpg" alt=""></figure>
-                        <div class="info-box">
-                            <span class="category">Restaurant</span>
-                            <h3 class="place"><a href="properties.html">Singapore</a></h3>
-                            <div class="properties"><a href="properties.html">5 Properties</a></div>
-                            <div class="view-all"><a href="properties.html">View All</a></div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Portfolio Item -->
-                <div class="popular-item masonry-item small-item">
-                    <div class="image-box">
-                        <figure class="image"><img src="<?php echo $theme_uri; ?>/images/gallery/1-4.jpg" alt=""></figure>
-                        <div class="info-box">
-                            <span class="category">Farm</span>
-                            <h3 class="place"><a href="properties.html">Amalfi Coast</a></h3>
-                            <div class="properties"><a href="properties.html">12 Properties</a></div>
-                            <div class="view-all"><a href="properties.html">View All</a></div>
-                        </div>
-                    </div>
-                </div>
-
-
-                <!-- Portfolio Item -->
-                <div class="popular-item masonry-item small-item">
-                    <div class="image-box">
-                        <figure class="image"><img src="<?php echo $theme_uri; ?>/images/gallery/1-5.jpg" alt=""></figure>
-                        <div class="info-box">
-                            <span class="category">Villa</span>
-                            <h3 class="place"><a href="properties.html">Miami</a></h3>
-                            <div class="properties"><a href="properties.html">6 Properties</a></div>
-                            <div class="view-all"><a href="properties.html">View All</a></div>
-                        </div>
-                    </div>
-                </div>
+                    <?php
+                    $stt+=1;
+                    
+                    endforeach; ?>
+                <?php endif; ?>
             </div>
 
             <!-- Load More -->
