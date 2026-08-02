@@ -509,21 +509,37 @@ get_header();
     <!--Portfolio Section-->
 
     <!-- Call To Action -->
-    <section class="call-to-action" style="background-image: url(<?php echo $theme_uri; ?>/images/background/2.jpg);">
+            <?php
+              $background__cta = get_field("background__cta");
+              $subtitle__cta = get_field("sub_title__cta");
+              $title__cta = get_field("title__cta");
+              $submit_property__cta = get_field("submit_property__cta");
+              $browse_property__cta = get_field("browse_property__cta");
+            
+            ?>
+    <section class="call-to-action" style="background-image: url(<?= $background__cta; ?>);">
         <div class="auto-container">
             <div class="row clearfix">
                 <!-- Title Column -->
                 <div class="title-column">
                     <div class="sec-title light">
-                        <span class="title">IN FEW SECONDS WITH WILLES</span>
-                        <h2>BUY OR SALE YOUR HOUSE</h2>
+                        <?php if(!empty($subtitle__cta)) : ?>
+                        <span class="title"><?= $subtitle__cta; ?></span>
+                        <?php endif; ?>
+                        <?php if(!empty($title__cta)) : ?>
+                        <h2><?= $title__cta; ?></h2>
+                        <?php endif; ?>
                     </div>
                 </div>
 
                 <!-- Button Column -->
                 <div class="button-column">
-                    <a href="<?php echo esc_url( home_url( '/admin/submit-property' ) ); ?>" class="theme-btn btn-style-three">SUBMIT PROPERTY</a>
-                    <a href="#" class="theme-btn btn-style-one">BROWSE PROPERTY</a>
+                    <?php if(!empty($submit_property__cta)) : ?>
+                        <a href="<?= $submit_property__cta["url"]; ?>" class="theme-btn btn-style-three"><?= $submit_property__cta["title"]; ?></a>
+                    <?php endif; ?>
+                    <?php if(!empty($browse_property__cta)) : ?>
+                        <a href="<?= $browse_property__cta["url"]; ?>" class="theme-btn btn-style-one"><?= $browse_property__cta["title"]; ?></a>
+                    <?php endif; ?>
                 </div>
             </div>
         </div>
