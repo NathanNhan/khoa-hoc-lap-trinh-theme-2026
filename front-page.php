@@ -548,132 +548,53 @@ get_header();
 
     <!-- Agents Section -->
     <div class="agents-section">
+        <?php 
+            $agents__subtitle = get_field("sub_title__agents");
+            $agents__title = get_field("title__agents");
+            $agents__members = get_field("agents_member");
+
+        ?>
         <div class="auto-container">
             <div class="sec-title">
-                <span class="title">MEET OUR PROFESSIONAL AGENTS</span>
-                <h2>MEET OUR AGENTS</h2>
+                <span class="title"><?= $agents__subtitle; ?></span>
+                <h2><?= $agents__title; ?></h2>
             </div>
 
             <div class="agents-carousel owl-carousel owl-theme">
+                <?php if(!is_null($agents__members)) : ?>
+                <?php foreach($agents__members as $agent) : ?>
                 <!-- Agent Block -->
                 <div class="agent-block">
                     <div class="inner-box">
                         <div class="image-box">
-                            <figure class="image"><a href="agent-detail.html"><img src="<?php echo $theme_uri; ?>/images/resource/agent-1.jpg" alt=""></a></figure>
+                            <figure class="image"><a href="agent-detail.html"><img src="<?= $agent["profile"]; ?>" alt=""></a></figure>
                         </div>
                         <div class="info-box">
-                            <h4 class="name"><a href="agent-detail.html">MAGDA ANOMA</a></h4>
-                            <span class="designation">Real Estate Agent</span>
+                            <h4 class="name"><a href="agent-detail.html"><?= $agent["name_member__agents"]; ?></a></h4>
+                            <span class="designation"><?= $agent["position_member__agents"]; ?></span>
                             <ul class="social-links">
-                                <li><a href="#"><i class="la la-facebook-f"></i><span>Facebook</span></a></li>
-                                <li><a href="#"><i class="la la-twitter"></i><span>Twitter</span></a></li>
-                                <li><a href="#"><i class="la la-google-plus"><span>google+</span></i></a></li>
-                                <li><a href="#"><i class="la la-dribbble"></i><span>Dribbble</span></a></li>
-                                <li><a href="#"><i class="la la-pinterest"></i><span>Pinterest</span></a></li>
+                                <?php if(!empty($agent["facebook"])) : ?>
+                                    <li><a href="<?= $agent["facebook"]; ?>" target="_blank"><i class="la la-facebook-f"></i><span>Facebook</span></a></li>
+                                <?php endif; ?>
+                                <?php if(!empty($agent["twitter"])) : ?>
+                                    <li><a href="<?= $agent["twitter"]; ?>" target="_blank"><i class="la la-twitter"></i><span>Twitter</span></a></li>
+                                <?php endif; ?>
+                                <?php if(!empty($agent["google"])) : ?>
+                                    <li><a href="<?= $agent["google"]; ?>" target="_blank"><i class="la la-google-plus"></i><span>google+</span></a></li>
+                                <?php endif; ?>
+                                <?php if(!empty($agent["dribble"])) : ?>
+                                    <li><a href="<?= $agent["dribble"]; ?>" target="_blank"><i class="la la-dribbble"></i><span>Dribbble</span></a></li>
+                                <?php endif; ?>
+                                <?php if(!empty($agent["pinterest"])) : ?>
+                                    <li><a href="<?= $agent["pinterest"]; ?>" target="_blank"><i class="la la-pinterest"></i><span>Pinterest</span></a></li>
+                                <?php endif; ?>
                             </ul>
                         </div>
                     </div>
                 </div>
+                <?php endforeach; ?>
+                <?php endif; ?>
 
-                <!-- Agent Block -->
-                <div class="agent-block">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <figure class="image"><a href="agent-detail.html"><img src="<?php echo $theme_uri; ?>/images/resource/agent-2.jpg" alt=""></a></figure>
-                        </div>
-                        <div class="info-box">
-                            <h4 class="name"><a href="agent-detail.html">BADOY GHALY</a></h4>
-                            <span class="designation">Real Estate Agent</span>
-                            <ul class="social-links">
-                                <li><a href="#"><i class="la la-facebook-f"></i><span>Facebook</span></a></li>
-                                <li><a href="#"><i class="la la-twitter"></i><span>Twitter</span></a></li>
-                                <li><a href="#"><i class="la la-google-plus"><span>google+</span></i></a></li>
-                                <li><a href="#"><i class="la la-dribbble"></i><span>Dribbble</span></a></li>
-                                <li><a href="#"><i class="la la-pinterest"></i><span>Pinterest</span></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Agent Block -->
-                <div class="agent-block">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <figure class="image"><a href="agent-detail.html"><img src="<?php echo $theme_uri; ?>/images/resource/agent-3.jpg" alt=""></a></figure>
-                        </div>
-                        <div class="info-box">
-                            <h4 class="name"><a href="agent-detail.html">LORA PTIRAYTO</a></h4>
-                            <span class="designation">Real Estate Agent</span>
-                            <ul class="social-links">
-                                <li><a href="#"><i class="la la-facebook-f"></i><span>Facebook</span></a></li>
-                                <li><a href="#"><i class="la la-twitter"></i><span>Twitter</span></a></li>
-                                <li><a href="#"><i class="la la-google-plus"><span>google+</span></i></a></li>
-                                <li><a href="#"><i class="la la-dribbble"></i><span>Dribbble</span></a></li>
-                                <li><a href="#"><i class="la la-pinterest"></i><span>Pinterest</span></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Agent Block -->
-                <div class="agent-block">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <figure class="image"><a href="agent-detail.html"><img src="<?php echo $theme_uri; ?>/images/resource/agent-1.jpg" alt=""></a></figure>
-                        </div>
-                        <div class="info-box">
-                            <h4 class="name"><a href="agent-detail.html">MAGDA ANOMA</a></h4>
-                            <span class="designation">Real Estate Agent</span>
-                            <ul class="social-links">
-                                <li><a href="#"><i class="la la-facebook-f"></i><span>Facebook</span></a></li>
-                                <li><a href="#"><i class="la la-twitter"></i><span>Twitter</span></a></li>
-                                <li><a href="#"><i class="la la-google-plus"><span>google+</span></i></a></li>
-                                <li><a href="#"><i class="la la-dribbble"></i><span>Dribbble</span></a></li>
-                                <li><a href="#"><i class="la la-pinterest"></i><span>Pinterest</span></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Agent Block -->
-                <div class="agent-block">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <figure class="image"><a href="agent-detail.html"><img src="<?php echo $theme_uri; ?>/images/resource/agent-2.jpg" alt=""></a></figure>
-                        </div>
-                        <div class="info-box">
-                            <h4 class="name"><a href="agent-detail.html">BADOY GHALY</a></h4>
-                            <span class="designation">Real Estate Agent</span>
-                            <ul class="social-links">
-                                <li><a href="#"><i class="la la-facebook-f"></i><span>Facebook</span></a></li>
-                                <li><a href="#"><i class="la la-twitter"></i><span>Twitter</span></a></li>
-                                <li><a href="#"><i class="la la-google-plus"><span>google+</span></i></a></li>
-                                <li><a href="#"><i class="la la-dribbble"></i><span>Dribbble</span></a></li>
-                                <li><a href="#"><i class="la la-pinterest"></i><span>Pinterest</span></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Agent Block -->
-                <div class="agent-block">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <figure class="image"><a href="agent-detail.html"><img src="<?php echo $theme_uri; ?>/images/resource/agent-3.jpg" alt=""></a></figure>
-                        </div>
-                        <div class="info-box">
-                            <h4 class="name"><a href="agent-detail.html">LORA PTIRAYTO</a></h4>
-                            <span class="designation">Real Estate Agent</span>
-                            <ul class="social-links">
-                                <li><a href="#"><i class="la la-facebook-f"></i><span>Facebook</span></a></li>
-                                <li><a href="#"><i class="la la-twitter"></i><span>Twitter</span></a></li>
-                                <li><a href="#"><i class="la la-google-plus"><span>google+</span></i></a></li>
-                                <li><a href="#"><i class="la la-dribbble"></i><span>Dribbble</span></a></li>
-                                <li><a href="#"><i class="la la-pinterest"></i><span>Pinterest</span></a></li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>
