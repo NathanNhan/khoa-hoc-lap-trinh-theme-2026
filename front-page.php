@@ -626,64 +626,78 @@ get_header();
     <section class="news-section">
         <div class="auto-container">
             <div class="sec-title">
-                <span class="title">ALL ABOUT LATEST WILLIA UPDATES</span>
-                <h2>NEWS & STORIES</h2>
+                <?php $title__blog = get_field("title_blog");
+                      $subtitle__blog = get_field("sub_title_blog");
+                
+                ?>
+                <?php if(!empty($subtitle__blog)) : ?>
+                    <span class="title"><?= $subtitle__blog; ?></span>
+                <?php endif; ?>
+                <?php if(!empty($title__blog)) : ?>
+                    <h2><?= $title__blog; ?></h2>
+                <?php endif; ?>
             </div>
 
             <div class="row">
-                <!-- News Block -->
-                <div class="news-block col-lg-4 col-md-6 col-sm-12">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <div class="single-item-carousel owl-carousel owl-theme">
-                                <figure class="image"><a href="blog-detail.html"><img src="<?php echo $theme_uri; ?>/images/resource/news-1.jpg" alt=""></a></figure>
-                                <figure class="image"><a href="blog-detail.html"><img src="<?php echo $theme_uri; ?>/images/resource/news-2.jpg" alt=""></a></figure>
-                                <figure class="image"><a href="blog-detail.html"><img src="<?php echo $theme_uri; ?>/images/resource/news-3.jpg" alt=""></a></figure>
+                <?php
+                $news_query = new WP_Query([
+                    'post_type' => 'post',
+                    'posts_per_page' => 3,
+                    'post_status' => 'publish',
+                ]);
+
+                if ($news_query->have_posts()) :
+                    while ($news_query->have_posts()) : $news_query->the_post();
+                        $gallery_items = get_field('gallery_post');
+                ?>
+                        <div class="news-block col-lg-4 col-md-6 col-sm-12">
+                            <div class="inner-box">
+                                <div class="image-box">
+                                    <div class="single-item-carousel owl-carousel owl-theme">
+                                        <?php
+                                        if (!empty($gallery_items) && is_array($gallery_items)) :
+                                            foreach ($gallery_items as $gallery_item) :
+                                                $image_url = '';
+
+                                                if (is_array($gallery_item)) {
+                                                    $image_url = $gallery_item['url'] ?? '';
+                                                    if (empty($image_url) && !empty($gallery_item['ID'])) {
+                                                        $image_url = wp_get_attachment_image_url($gallery_item['ID'], 'large');
+                                                    }
+                                                } elseif (is_numeric($gallery_item)) {
+                                                    $image_url = wp_get_attachment_image_url($gallery_item, 'large');
+                                                } else {
+                                                    $image_url = esc_url($gallery_item);
+                                                }
+
+                                                if (!empty($image_url)) :
+                                        ?>
+                                                    <figure class="image"><a href="<?php the_permalink(); ?>"><img src="<?php echo esc_url($image_url); ?>" alt="<?php echo esc_attr(get_the_title()); ?>"></a></figure>
+                                        <?php
+                                                endif;
+                                            endforeach;
+                                        else :
+                                            $fallback_image = $theme_uri . '/images/resource/news-1.jpg';
+                                        ?>
+                                            <figure class="image"><a href="<?php the_permalink(); ?>"><img src="<?php echo esc_url($fallback_image); ?>" alt="<?php echo esc_attr(get_the_title()); ?>"></a></figure>
+                                        <?php endif; ?>
+                                    </div>
+                                </div>
+                                <div class="lower-content">
+                                    <ul class="info">
+                                        <li>by <span><?php echo esc_html(get_the_author()); ?></span></li>
+                                        <li><?php echo esc_html(strtoupper(get_the_date('F j, Y'))); ?></li>
+                                    </ul>
+                                    <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                                </div>
                             </div>
                         </div>
-                        <div class="lower-content">
-                            <ul class="info">
-                                <li>by <span>Anoma</span></li>
-                                <li>JANUARY 14, 2018</li>
-                            </ul>
-                            <h3><a href="blog-detail.html">Dazzling retreat resort with the Modern Design</a></h3>
-                        </div>
-                    </div>
-                </div>
+                <?php
+                    endwhile;
+                    wp_reset_postdata();
+                endif;
+                ?>
 
-                <!-- News Block -->
-                <div class="news-block col-lg-4 col-md-6 col-sm-12">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <figure class="image"><a href="<?php echo $theme_uri; ?>/images/resource/news-2.jpg" class="lightbox-image" data-fancybox="images"><img src="<?php echo $theme_uri; ?>/images/resource/news-2.jpg" alt=""></a></figure>
-                            <div class="icon-box"><span class="icon la la-photo"></span></div>
-                        </div>
-                        <div class="lower-content">
-                            <ul class="info">
-                                <li>by <span>Anoma</span></li>
-                                <li>JANUARY 14, 2018</li>
-                            </ul>
-                            <h3><a href="blog-detail.html">Independent apartment with modern design</a></h3>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- News Block -->
-                <div class="news-block col-lg-4 col-md-6 col-sm-12">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <figure class="image"><a href="https://www.youtube.com/watch?v=oYN4RStp_t0" class="lightbox-image" data-fancybox="video"><img src="<?php echo $theme_uri; ?>/images/resource/news-3.jpg" alt=""></a></figure>
-                            <div class="icon-box"><span class="icon la la-play"></span></div>
-                        </div>
-                        <div class="lower-content">
-                            <ul class="info">
-                                <li>by <span>Anoma</span></li>
-                                <li>JANUARY 14, 2018</li>
-                            </ul>
-                            <h3><a href="blog-detail.html">Modron apartment adjacent to CEO park</a></h3>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
     </section>
