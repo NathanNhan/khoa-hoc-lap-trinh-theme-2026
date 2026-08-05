@@ -22,11 +22,13 @@ get_header();
             <div class="rev_slider fullwidthabanner" id="rev_slider_one" data-version="5.4.1">
                 <ul>
                     <?php 
-                      $willie_slide__items = get_field("slide_item");
-                      if(!is_null($willie_slide__items)) : 
+                      $willie_slider__items = get_field("slide_item");
+                      
+                      if(isset($willie_slider__items) && !empty($willie_slider__items)) :
                         $data_index = ["rs-1689","rs-1690"];
                         $stt = 0;
-                        foreach($willie_slide__items as $slide) : 
+                        foreach($willie_slider__items as $slide) : 
+                        
                         $willie_bg__image = !empty($slide["background_image"]) ? $slide["background_image"] : "";
                         $willie_slide__title = !empty($slide["title"]) ? $slide["title"] : "";
                         $willie_slide__meta = !empty($slide["description"]) ? $slide["description"] : "";
@@ -70,7 +72,8 @@ get_header();
                                         <?= $willie_slide__kitchen; ?>
                                     </ul>
                                     <div class="price"><?= $willie_slide__price ?></div>
-                                    <?php if(!is_null($willie_slide__button)) : ?>
+                                    <?php if(!is_null($willie_slide__button)) :
+                                     ?>
                                     <div class="btn-box"><a href="<?= $willie_slide__button['url']; ?>" class="theme-btn btn-style-one"><?= $willie_slide__button["title"]; ?></a></div>
                                     <?php endif; ?>
                                 </div>
@@ -604,16 +607,15 @@ get_header();
     <section class="clients-section">
         <div class="auto-container">
             <div class="sponsors-outer">
+                <?php $slide_items__client = get_field("slide_item__client");
+                 if(!is_null($slide_items__client)) : ?>
                 <!--Sponsors Carousel-->
                 <ul class="sponsors-carousel owl-carousel owl-theme">
-                    <li class="slide-item"><figure class="image-box"><a href="#"><img src="<?php echo $theme_uri; ?>/images/clients/1-1.png" alt=""></a></figure></li>
-                    <li class="slide-item"><figure class="image-box"><a href="#"><img src="<?php echo $theme_uri; ?>/images/clients/1-2.png" alt=""></a></figure></li>
-                    <li class="slide-item"><figure class="image-box"><a href="#"><img src="<?php echo $theme_uri; ?>/images/clients/1-3.png" alt=""></a></figure></li>
-                    <li class="slide-item"><figure class="image-box"><a href="#"><img src="<?php echo $theme_uri; ?>/images/clients/1-4.png" alt=""></a></figure></li>
-                    <li class="slide-item"><figure class="image-box"><a href="#"><img src="<?php echo $theme_uri; ?>/images/clients/1-1.png" alt=""></a></figure></li>
-                    <li class="slide-item"><figure class="image-box"><a href="#"><img src="<?php echo $theme_uri; ?>/images/clients/1-2.png" alt=""></a></figure></li>
-                    <li class="slide-item"><figure class="image-box"><a href="#"><img src="<?php echo $theme_uri; ?>/images/clients/1-3.png" alt=""></a></figure></li>
-                    <li class="slide-item"><figure class="image-box"><a href="#"><img src="<?php echo $theme_uri; ?>/images/clients/1-4.png" alt=""></a></figure></li>
+                    <?php foreach($slide_items__client as $item__client) :?>
+                        <li class="slide-item"><figure class="image-box"><a href="#"><img src="<?= $item__client['slide_image']; ?>" alt=""></a></figure></li>
+                    <?php endforeach; ?>
+                </ul>
+                <?php endif; ?>
                 </ul>
             </div>
         </div>
