@@ -1,4 +1,5 @@
 <?php
+
 /**
  * Template part for displaying posts
  *
@@ -9,55 +10,64 @@
 
 ?>
 
-<article id="post-<?php the_ID(); ?>" <?php post_class(); ?>>
-	<header class="entry-header">
-		<?php
-		if ( is_singular() ) :
-			the_title( '<h1 class="entry-title">', '</h1>' );
-		else :
-			the_title( '<h2 class="entry-title"><a href="' . esc_url( get_permalink() ) . '" rel="bookmark">', '</a></h2>' );
-		endif;
+<!--Content Side-->
+<div class="content-side col-lg-8 col-md-12 col-sm-12">
+	<div class="blog-detail">
+		<div class="upper-box">
+			<div class="image-box">
+				<figure class="image">
+					<?php if ( has_post_thumbnail() ) : ?>
+						<?php the_post_thumbnail( 'full', array( 'alt' => get_the_title() ) ); ?>
+					<?php else : ?>
+						<img src="<?php echo esc_url( get_template_directory_uri() . '/assets/images/resource/blog-detail.jpg' ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
+					<?php endif; ?>
+				</figure>
+			</div>
+		</div>
 
-		if ( 'post' === get_post_type() ) :
-			?>
-			<div class="entry-meta">
-				<?php
-				willies_posted_on();
-				willies_posted_by();
-				?>
-			</div><!-- .entry-meta -->
-		<?php endif; ?>
-	</header><!-- .entry-header -->
+		<div class="lower-content">
+			<ul class="info">
+				<li>by <span><?php the_author(); ?></span></li>
+				<li><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></li>
+				<li><?php comments_number( 'No Comments', '1 Comment', '% Comments' ); ?></li>
+			</ul>
+			<?php the_title( '<h2>', '</h2>' ); ?>
+			<?php if ( has_excerpt() ) : ?>
+				<p><?php echo esc_html( get_the_excerpt() ); ?></p>
+			<?php endif; ?>
+			<div class="post-content">
+				<?php the_content(); ?>
+			</div>
+		</div>
 
-	<?php willies_post_thumbnail(); ?>
+		<!-- Post Share Option -->
+		<div class="post-share-options clearfix">
+			<div class="pull-left clearfix">
+				<span class="icon la la-tags"></span>
+				<ul class="tags">
+					<?php
+					$category_list = get_the_category_list( ', ' );
+					if ( $category_list ) :
+						printf( '<li>%s</li>', $category_list );
+					endif;
 
-	<div class="entry-content">
-		<?php
-		the_content(
-			sprintf(
-				wp_kses(
-					/* translators: %s: Name of current post. Only visible to screen readers */
-					__( 'Continue reading<span class="screen-reader-text"> "%s"</span>', 'willies' ),
-					array(
-						'span' => array(
-							'class' => array(),
-						),
-					)
-				),
-				wp_kses_post( get_the_title() )
-			)
-		);
+					$tag_list = get_the_tag_list( '', ', ' );
+					if ( $tag_list ) :
+						printf( '<li>%s</li>', $tag_list );
+					endif;
+					?>
+				</ul>
+			</div>
+			<div class="pull-right clearfix">
+				<ul class="social-icon clearfix">
+					<li><a href="#"><i class="la la-facebook"></i></a></li>
+					<li><a href="#"><i class="la la-twitter"></i></a></li>
+					<li><a href="#"><i class="la la-google-plus"></i></a></li>
+					<li><a href="#"><i class="la la-dribbble"></i></a></li>
+					<li><a href="#"><i class="la la-pinterest"></i></a></li>
+				</ul>
+			</div>
+		</div>
 
-		wp_link_pages(
-			array(
-				'before' => '<div class="page-links">' . esc_html__( 'Pages:', 'willies' ),
-				'after'  => '</div>',
-			)
-		);
-		?>
-	</div><!-- .entry-content -->
-
-	<footer class="entry-footer">
-		<?php willies_entry_footer(); ?>
-	</footer><!-- .entry-footer -->
-</article><!-- #post-<?php the_ID(); ?> -->
+	</div>
+</div>
