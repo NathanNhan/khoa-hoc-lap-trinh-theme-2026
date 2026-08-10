@@ -191,6 +191,62 @@ add_action('acf/init', function() {
 
   }
 });
+//valid rating
+function willies_preprocess_comment($commentdata){
+	if(isset($_POST["rating"])) {
+		$rating = intval($_POST["rating"]);
+		if($rating < 1 || $rating > 5) {
+			wp_die('Invalid rating value. Please select a rating between 1 and 5.');
+		} 
+
+	} else {
+		wp_die('Rating is required. Please select a rating.');
+	}
+
+	return $commentdata;
+
+} 
+
+add_filter('preprocess_comment', 'willies_preprocess_comment');
+
+//save to comment database
+
+
+
+add_action('comment_post', 'willies_save_comment_rating');
+
+function willies_save_comment_rating($comment_id) {
+	if(isset($_POST["rating"])) {
+		$rating = intval($_POST["rating"]);
+		if($rating >= 1 && $rating <= 5) {
+			update_comment_meta($comment_id, 'rating', $rating);
+		}
+	}
+
+}
+
+
+//display rating in comment
+
+add_filter('comment_text', 'willies_display_comment_rating', 10, 2);
+
+function willies_display_comment_rating($comment_text, $comment=null) {
+	if(! $comment) {
+		$comment = get_comment();
+	}
+	$rating = get_comment_meta($comment->comment_ID, 'rating', true);
+	if($rating) {
+		$stars = '<div class="rating">';
+		for($i=1; $i<=5; $i++) {
+			$stars .= '<span class="la ' . ($i <= $rating ? 'la-star' : 'la-star-o') . '"></span>';
+		}
+		$stars .= '</div>';
+		return $stars . $comment_text;
+	}
+
+	return $comment_text;
+}
+
 
 
 
