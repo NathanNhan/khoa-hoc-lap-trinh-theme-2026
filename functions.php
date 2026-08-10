@@ -177,6 +177,7 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 }
 
 
+add_filter( 'comment_text', 'willies_display_comment_rating', 10, 2 );
 add_action('acf/init', function() {
   if( function_exists('acf_add_options_page') ) {
 
@@ -190,3 +191,10 @@ add_action('acf/init', function() {
 
   }
 });
+
+
+
+
+
+
+
