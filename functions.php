@@ -176,8 +176,6 @@ if ( defined( 'JETPACK__VERSION' ) ) {
 	require get_template_directory() . '/inc/jetpack.php';
 }
 
-
-add_filter( 'comment_text', 'willies_display_comment_rating', 10, 2 );
 add_action('acf/init', function() {
   if( function_exists('acf_add_options_page') ) {
 
@@ -191,7 +189,7 @@ add_action('acf/init', function() {
 
   }
 });
-//valid rating
+//valid rating (comment)
 function willies_preprocess_comment($commentdata){
 	if(isset($_POST["rating"])) {
 		$rating = intval($_POST["rating"]);
@@ -210,9 +208,6 @@ function willies_preprocess_comment($commentdata){
 add_filter('preprocess_comment', 'willies_preprocess_comment');
 
 //save to comment database
-
-
-
 add_action('comment_post', 'willies_save_comment_rating');
 
 function willies_save_comment_rating($comment_id) {
@@ -226,26 +221,6 @@ function willies_save_comment_rating($comment_id) {
 }
 
 
-//display rating in comment
-
-add_filter('comment_text', 'willies_display_comment_rating', 10, 2);
-
-function willies_display_comment_rating($comment_text, $comment=null) {
-	if(! $comment) {
-		$comment = get_comment();
-	}
-	$rating = get_comment_meta($comment->comment_ID, 'rating', true);
-	if($rating) {
-		$stars = '<div class="rating">';
-		for($i=1; $i<=5; $i++) {
-			$stars .= '<span class="la ' . ($i <= $rating ? 'la-star' : 'la-star-o') . '"></span>';
-		}
-		$stars .= '</div>';
-		return $stars . $comment_text;
-	}
-
-	return $comment_text;
-}
 
 
 

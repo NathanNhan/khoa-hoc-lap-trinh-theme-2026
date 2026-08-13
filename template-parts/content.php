@@ -72,54 +72,50 @@
 			<div class="reviews-container">
 				<h4>Reviews For Costomer</h4>
 				<!--Reviews-->
-				<article class="review-box">
-					<div class="thumb-box">
-						<figure class="thumb"><img src="images/resource/review-thumb-1.jpg" alt=""></figure>
-						<a href="#" class="reply-btn">Reply Now</a>
-					</div>
-					<div class="content-box">
-						<div class="name">Monija Moro</div>
-						<span class="date"><i class="la la-calendar"></i> 5 December, 2017</span>
-						<div class="rating"><span class="la la-star"></span><span class="la la-star"></span><span class="la la-star"></span><span class="la la-star"></span><span class="la la-star"></span></div>
-						<div class="text">Accusantium aut, consequatur, culpa dolorum est facilis illo magnam numquam officia omnis qui recusandae sit, tempora ullam unde velit veniam voluptatem!.</div>
-					</div>
-				</article>
+				<?php
+				//Bước 1: Truy vấn danh sách bình luận của bài viết
+				$review_comments = get_comments(
+					array(
+						'post_id' => get_the_ID(),
+						'status' => 'approve',
+						'order'  => 'ASC',
+					)
+				);
+				//Bước 2: Hiển thị danh sách bình luận
+				if (!is_null($review_comments)) : ?>
+					<?php foreach ($review_comments as $comment) :
+					  $comment_rating = get_comment_meta($comment->comment_ID, 'rating', true); // Lấy giá trị rating từ comment meta
+					?>
 
-				<!--Reviews-->
-				<article class="review-box reply">
-					<div class="thumb-box">
-						<figure class="thumb"><img src="images/resource/review-thumb-2.jpg" alt=""></figure>
-						<a href="#" class="reply-btn theme-btn">Reply Now</a>
-					</div>
-					<div class="content-box">
-						<div class="name">Mibano Rests</div>
-						<span class="date"><i class="la la-calendar"></i> 5 December, 2017</span>
-						<div class="rating"><span class="la la-star"></span><span class="la la-star"></span><span class="la la-star"></span><span class="la la-star"></span><span class="la la-star"></span></div>
-						<div class="text">Accusantium aut, consequatur, culpa dolorum est facilis illo magnam numquam officia omnis qui recusandae sit, tempora ullam unde velit veniam voluptatem!.</div>
-					</div>
-				</article>
+						<article id="comment-<?= esc_attr($comment->comment_ID) ?>" class="review-box <?= $comment->comment_parent ? 'reply' : ''; ?>">
+							<div class="thumb-box">
+								<figure class="thumb"><?= get_avatar($comment, 80) ?></figure>
+								<a href="<?= esc_url(get_permalink()); ?>?replytocom=<?= $comment->comment_ID ?>#respond" class="reply-btn">Reply Now</a>
+							</div>
+							<div class="content-box">
+								<div class="name"><?= esc_html(get_comment_author($comment)) ?></div>
+								<span class="date"><i class="la la-calendar"></i><?= esc_html(get_comment_date('', $comment)) ?></span>
+								<div class="rating">
+									<?php for($i = 1; $i <= 5; $i++) : ?>
+										<span class="la <?= $i <= $comment_rating ? 'la-star' : 'la-star-o' ?>"></span>
+									<?php endfor; ?>
+								</div>
+								<div class="text"><?= wp_kses_post(get_comment_text($comment)); ?></div>
+							</div>
+						</article>
 
-				<!--Reviews-->
-				<article class="review-box">
-					<div class="thumb-box">
-						<figure class="thumb"><img src="images/resource/review-thumb-3.jpg" alt=""></figure>
-						<a href="#" class="reply-btn theme-btn">Reply Now</a>
-					</div>
-					<div class="content-box">
-						<div class="name">Cojari Barna</div>
-						<span class="date"><i class="la la-calendar"></i> 5 December, 2017</span>
-						<div class="rating"><span class="la la-star"></span><span class="la la-star"></span><span class="la la-star"></span><span class="la la-star-o"></span><span class="la la-star-o"></span></div>
-						<div class="text">Accusantium aut, consequatur, culpa dolorum est facilis illo magnam numquam officia omnis qui recusandae sit, tempora ullam unde velit veniam voluptatem!.</div>
-					</div>
-				</article>
+					<?php endforeach;  ?>
+				<?php endif; ?>
+
+
 			</div>
 		</div>
 
 		<!-- Review Comment Form -->
 		<div class="review-comment-form">
 			<h4>Leave A Review</h4>
-			
-			<form method="post" action="<?php echo esc_url(site_url('/wp-comments-post.php')); ?>">
+
+			<form id="respond" method="post" action="<?php echo esc_url(site_url('/wp-comments-post.php')); ?>">
 				<div class="row">
 					<div class="form-group col-lg-6 col-md-12 col-sm-12">
 						<input type="text" name="author" placeholder="Full Name" value="<?php esc_attr(wp_get_current_commenter()['comment_author'] ?? ""); ?>" required>
@@ -147,7 +143,7 @@
 						<button class="theme-btn btn-style-one" type="submit" name="submit-form">Post Review</button>
 					</div>
 				</div>
-				<?php comment_id_fields(  ); ?>
+				<?php comment_id_fields(); ?>
 				<?php do_action('comment_form', get_the_ID()); ?>
 
 			</form>
