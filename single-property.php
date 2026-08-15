@@ -93,9 +93,7 @@ if (have_posts()) :
             $gallery_images[] = get_the_post_thumbnail_url($property_id, 'full');
         }
 
-        $essential_lines = array_filter(preg_split('/\r\n|\n|\r/', (string) $property_essential));
-        $amenity_lines = array_filter(preg_split('/\r\n|\n|\r/', (string) $property_amenities));
-        $nearby_lines = array_filter(preg_split('/\r\n|\n|\r/', (string) $property_nearby));
+
 
         $property_title_text = ! empty($property_title) ? $property_title : 'Property Detail';
         $property_location_text = ! empty($property_location) ? $property_location : 'Location not specified';
@@ -107,6 +105,40 @@ if (have_posts()) :
         $agent_address_text = ! empty($agent_address) ? $agent_address : '';
         $agent_profile_url = is_array($agent_profile) && ! empty($agent_profile['url']) ? $agent_profile['url'] : (is_numeric($agent_profile) ? wp_get_attachment_image_url($agent_profile, 'full') : $agent_profile);
         $agent_profile_html = ! empty($agent_profile_url) ? '<img src="' . esc_url($agent_profile_url) . '" alt="' . esc_attr($agent_name_text) . '">' : '<img src="' . esc_url(get_template_directory_uri() . '/images/resource/agent-img.jpg') . '" alt="' . esc_attr($agent_name_text) . '">';
+
+        $property_post_type = get_post_type($property_id) ?: 'property';
+        $taxonomy_candidates = array();
+        if (taxonomy_exists('property-type')) {
+            $taxonomy_candidates[] = 'property-type';
+        }
+        //khi mà biến taxonomy candidates = rỗng thì nó sẽ lấy danh sách taxonomy của post type property và gán vào biến taxonomy candidates
+        if (empty($taxonomy_candidates)) {
+            $taxonomy_candidates = get_object_taxonomies($property_post_type, 'names');
+        }
+        
+        $property_taxonomy = ! empty($taxonomy_candidates) ? $taxonomy_candidates[0] : '';
+        $property_terms = array();
+        //$property_taxonomy="property-type" và taxonomy có tồn tại 
+        if (! empty($property_taxonomy) && taxonomy_exists($property_taxonomy)) {
+            $terms = get_terms(array(
+                'taxonomy' => $property_taxonomy,
+                'hide_empty' => true,
+            ));
+            if (! is_wp_error($terms) && ! empty($terms)) {
+                $property_terms = $terms;
+            }
+        }
+        
+
+        $recent_properties_args = array(
+            'post_type' => $property_post_type,
+            'post_status' => 'publish',
+            'posts_per_page' => 3,
+            'post__not_in' => array($property_id),
+            'orderby' => 'date',
+            'order' => 'DESC',
+        );
+        $recent_properties = get_posts($recent_properties_args);
 ?>
 
         <section class="page-title" style="background-image:url('<?php echo esc_url(get_template_directory_uri() . '/images/background/16.jpg'); ?>');">
@@ -121,12 +153,12 @@ if (have_posts()) :
             </div>
         </section>
 
-        <div class="sidebar-page-container">
+        <div class="sidebar-page-container" style="padding-block: 0!important;">
             <div class="auto-container">
                 <div class="upper-info-box">
                     <div class="row">
                         <div class="about-property col-lg-8 col-md-12 col-sm-12">
-                            <h2><?php echo esc_html($property_title_text); ?></h2>
+                            <br/>
                             <?php if (! empty($property_location)) : ?>
                                 <div class="location"><i class="la la-map-marker"></i> <?php echo esc_html($property_location); ?></div>
                             <?php endif; ?>
@@ -310,82 +342,73 @@ if (have_posts()) :
 
 
 
-                        <!-- Categories -->
-                        <div class="sidebar-widget categories">
-                            <div class="sidebar-title">
-                                <h2>Category Properties</h2>
+                        <?php if (! empty($property_terms)) : ?>
+                            <div class="sidebar-widget categories">
+                                <div class="sidebar-title">
+                                    <h2>Category Properties</h2>
+                                </div>
+                                <ul class="cat-list">
+                                    <?php foreach ($property_terms as $term) : ?>
+                                        <?php $term_link = get_term_link($term); ?>
+                                        <li>
+                                            <a href="<?php echo esc_url($term_link); ?>">
+                                                <?php echo esc_html($term->name); ?>
+                                                <span><?php echo esc_html($term->count); ?></span>
+                                            </a>
+                                        </li>
+                                    <?php endforeach; ?>
+                                </ul>
                             </div>
-                            <ul class="cat-list">
-                                <li><a href="#">Apartments <span>22</span></a></li>
-                                <li><a href="#">Villas <span>45</span></a></li>
-                                <li><a href="#">Open Houses <span>62</span></a></li>
-                                <li><a href="#">Offices <span>70</span></a></li>
-                                <li><a href="#">Residentals <span>90</span></a></li>
-                                <li><a href="#">Co-Working <span>65</span></a></li>
-                                <li><a href="#">Flat <span>48</span></a></li>
-                                <li><a href="#">Cottage <span>24</span></a></li>
-                            </ul>
-                        </div>
+                        <?php endif; ?>
 
-                        <!-- Recent Properties -->
-                        <div class="sidebar-widget recent-properties">
-                            <div class="sidebar-title">
-                                <h2>Recent Properties</h2>
+                        <?php if (! empty($recent_properties)) : ?>
+                            <div class="sidebar-widget recent-properties">
+                                <div class="sidebar-title">
+                                    <h2>Recent Properties</h2>
+                                </div>
+                                <div class="widget-content">
+                                    <?php foreach ($recent_properties as $recent_property) : ?>
+                                        <?php
+                                            $recent_id = $recent_property->ID;
+                                            $recent_thumb = get_the_post_thumbnail_url($recent_id, 'medium');
+                                            if (empty($recent_thumb)) {
+                                                $recent_thumb = get_template_directory_uri() . '/images/resource/property-thumb-1.jpg';
+                                            }
+                                            $recent_location = get_field('property_location', $recent_id);
+                                            $recent_price = get_field('property_price', $recent_id);
+                                            $recent_status = get_field('property_status', $recent_id);
+                                            $recent_status_label = '';
+                                            //rent or sale -> string. Tuy nhiên vừa rent,sale,featured -> array
+                                            //[rent,sale,featured]
+                                            if (! empty($recent_status)) {
+                                                if (is_array($recent_status)) {
+                                                    $recent_status_label = ucfirst((string) $recent_status[0]);
+                                                } else {
+                                                    $recent_status_label = ucfirst((string) $recent_status);
+                                                }
+                                            }
+                                        ?>
+                                        <article class="post">
+                                            <div class="post-thumb">
+                                                <a href="<?php echo esc_url(get_permalink($recent_id)); ?>">
+                                                    <img src="<?php echo esc_url($recent_thumb); ?>" alt="<?php echo esc_attr(get_the_title($recent_id)); ?>">
+                                                    <?php if (! empty($recent_status_label)) : ?>
+                                                        <span class="status"><?php echo esc_html($recent_status_label); ?></span>
+                                                    <?php endif; ?>
+                                                </a>
+                                            </div>
+                                            <?php if (! empty($recent_location)) : ?>
+                                                <span class="location"><?php echo esc_html($recent_location); ?></span>
+                                            <?php endif; ?>
+                                            <h3><a href="<?php echo esc_url(get_permalink($recent_id)); ?>"><?php echo esc_html(get_the_title($recent_id)); ?></a></h3>
+                                            <?php if (! empty($recent_price)) : ?>
+                                                <div class="price"><?php echo esc_html($recent_price); ?></div>
+                                            <?php endif; ?>
+                                        </article>
+                                    <?php endforeach; ?>
+                                </div>
                             </div>
-                            <div class="widget-content">
-                                <!-- Post -->
-                                <article class="post">
-                                    <div class="post-thumb">
-                                        <a href="blog-detail.html">
-                                            <img src="images/resource/property-thumb-1.jpg" alt="">
-                                            <span class="status">Rent</span>
-                                        </a>
-                                    </div>
-                                    <span class="location">Lundon, UK</span>
-                                    <h3><a href="blog-detail.html">Laxury Balles Villa</a></h3>
-                                    <div class="price">$ 760,000</div>
-                                </article>
-
-                                <!-- Post -->
-                                <article class="post">
-                                    <div class="post-thumb">
-                                        <a href="blog-detail.html">
-                                            <img src="images/resource/property-thumb-2.jpg" alt="">
-                                            <span class="status">Rent</span>
-                                        </a>
-                                    </div>
-                                    <span class="location">Lundon, UK</span>
-                                    <h3><a href="blog-detail.html">Laxury Balles Villa</a></h3>
-                                    <div class="price">$ 760,000</div>
-                                </article>
-
-                                <!-- Post -->
-                                <article class="post">
-                                    <div class="post-thumb">
-                                        <a href="blog-detail.html">
-                                            <img src="images/resource/property-thumb-3.jpg" alt="">
-                                            <span class="status hot">hot</span>
-                                        </a>
-                                    </div>
-                                    <span class="location">Lundon, UK</span>
-                                    <h3><a href="blog-detail.html">Laxury Balles Villa</a></h3>
-                                    <div class="price">$ 760,000</div>
-                                </article>
-
-                                <!-- Post -->
-                                <article class="post">
-                                    <div class="post-thumb">
-                                        <a href="blog-detail.html">
-                                            <img src="images/resource/property-thumb-4.jpg" alt="">
-                                            <span class="status">Rent</span>
-                                        </a>
-                                    </div>
-                                    <span class="location">Lundon, UK</span>
-                                    <h3><a href="blog-detail.html">Laxury Balles Villa</a></h3>
-                                    <div class="price">$ 760,000</div>
-                                </article>
-                            </div>
-                        </div>
+                        <?php endif; ?>
                     </aside>
                 </div>
             </div>
