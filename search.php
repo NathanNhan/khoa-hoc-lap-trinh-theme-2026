@@ -23,6 +23,7 @@ get_header();
 				</h1>
 			</header><!-- .page-header -->
 
+            
 			<?php
 			/* Start the Loop */
 			while ( have_posts() ) :
@@ -45,9 +46,10 @@ get_header();
 
 		endif;
 		?>
+		
 
 	</main><!-- #main -->
 
 <?php
-get_sidebar();
+// get_sidebar();
 get_footer();
