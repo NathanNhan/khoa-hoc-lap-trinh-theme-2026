@@ -110,7 +110,7 @@ get_header();
                                     <!-- Form Group -->
                                     <div class="form-group col-lg-3 col-md-6 col-sm-12">
                                         <label>city</label>
-                                        <select class="custom-select-box">
+                                        <select name="property_city" class="custom-select-box">
                                             <option>Any</option>
                                             <option>New York</option>
                                             <option>Los Angeles</option>
@@ -119,64 +119,25 @@ get_header();
                                         </select>
                                     </div>
 
+                                    
                                     <!-- Form Group -->
                                     <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <label>search by property id</label>
-                                        <input type="text" name="text" placeholder="Search ID" required>
-                                    </div>
-
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <label>search by Address</label>
-                                        <input type="text" name="text" placeholder="Search ID" required>
-                                    </div>
-
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <label>Location</label>
-                                        <select class="custom-select-box">
+                                        <label>Category</label>
+                                        <select name="property_category" class="custom-select-box">
                                             <option>Any</option>
-                                            <option>New York</option>
-                                            <option>Los Angeles</option>
-                                            <option>Chicago</option>
-                                            <option>Houston</option>
+                                            <option>Apartment</option>
+                                            <option>Bar</option>
+                                            <option>House</option>
+                                            <option>Villa</option>
                                         </select>
                                     </div>
 
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <label>country</label>
-                                        <select class="custom-select-box">
-                                            <option>Any</option>
-                                            <option>California</option>
-                                            <option>Florida</option>
-                                            <option>Georgia</option>
-                                            <option>New York</option>
-                                            <option>Texas</option>
-                                        </select>
-                                    </div>
+                                    <input type="hidden" name="post_type" value="property">
 
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <div class="range-slider-one clearfix">
-                                            <label>Area</label>
-                                            <div class="area-range-slider"></div>
-                                            <div class="input"><input type="text" class="property-amount" name="field-name" readonly></div>
-                                            <div class="title">m<sup>2</sup></div>
-                                        </div>
-                                    </div>
+                                    <input type="hidden" name="property_status" value="sale">
 
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <div class="range-slider-one clearfix">
-                                            <label>Price Filter</label>
-                                            <div class="price-range-slider"></div>
-                                            <div class="input"><input type="text" class="price-amount" name="field-name" readonly></div>
-                                            <div class="title">US Doller</div>
-                                        </div>
-                                    </div>
 
-                                    <!-- Form Group -->
+                                    <!-- Form Grup -->
                                     <div class="form-group col-lg-3 col-md-6 col-sm-12">
                                         <button type="submit" class="theme-btn btn-style-two">Search</button>
                                     </div>
@@ -192,7 +153,7 @@ get_header();
                                     <!-- Form Group -->
                                     <div class="form-group col-lg-3 col-md-6 col-sm-12">
                                         <label>city</label>
-                                        <select class="custom-select-box">
+                                        <select name="property_city" class="custom-select-box">
                                             <option>Any</option>
                                             <option>New York</option>
                                             <option>Los Angeles</option>
@@ -201,62 +162,23 @@ get_header();
                                         </select>
                                     </div>
 
+                                    
                                     <!-- Form Group -->
                                     <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <label>search by property id</label>
-                                        <input type="text" name="text" placeholder="Search ID" required>
-                                    </div>
-
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <label>search by Address</label>
-                                        <input type="text" name="text" placeholder="Search ID" required>
-                                    </div>
-
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <label>Location</label>
-                                        <select class="custom-select-box">
+                                        <label>Category</label>
+                                        <select name="property_category" class="custom-select-box">
                                             <option>Any</option>
-                                            <option>New York</option>
-                                            <option>Los Angeles</option>
-                                            <option>Chicago</option>
-                                            <option>Houston</option>
+                                            <option>Apartment</option>
+                                            <option>Bar</option>
+                                            <option>House</option>
+                                            <option>Villa</option>
                                         </select>
                                     </div>
 
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <label>country</label>
-                                        <select class="custom-select-box">
-                                            <option>Any</option>
-                                            <option>California</option>
-                                            <option>Florida</option>
-                                            <option>Georgia</option>
-                                            <option>New York</option>
-                                            <option>Texas</option>
-                                        </select>
-                                    </div>
+                                    <input type="hidden" name="post_type" value="property">
 
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <div class="range-slider-one clearfix">
-                                            <label>Area</label>
-                                            <div class="area-range-slider"></div>
-                                            <div class="input"><input type="text" class="property-amount" name="field-name" readonly></div>
-                                            <div class="title">m<sup>2</sup></div>
-                                        </div>
-                                    </div>
+                                    <input type="hidden" name="property_status" value="rent">
 
-                                    <!-- Form Group -->
-                                    <div class="form-group col-lg-3 col-md-6 col-sm-12">
-                                        <div class="range-slider-one clearfix">
-                                            <label>Price Filter</label>
-                                            <div class="price-range-slider"></div>
-                                            <div class="input"><input type="text" class="price-amount" name="field-name" readonly></div>
-                                            <div class="title">US Doller</div>
-                                        </div>
-                                    </div>
 
                                     <!-- Form Group -->
                                     <div class="form-group col-lg-3 col-md-6 col-sm-12">
