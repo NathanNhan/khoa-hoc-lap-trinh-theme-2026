@@ -293,9 +293,12 @@ get_header();
                 );
 
                 $property_taxonomy = '';
+                // trường hợp có property-type thì lấy giá trị của nó
                 if (taxonomy_exists('property-type')) {
                     $property_taxonomy = 'property-type';
+                    //[property-location,property-cateogry]
                 } elseif (! empty(get_object_taxonomies('property', 'names'))) {
+                    //[Property Location, Property Category]
                     $property_taxonomy = get_object_taxonomies('property', 'names')[0];
                 }
 
@@ -315,16 +318,11 @@ get_header();
                         $property_bathroom = get_field('property_bathroom', $property_id);
 
                         $property_gallery = get_field('property_gallery', $property_id);
-                        if (empty($property_gallery) && has_post_thumbnail($property_id)) {
-                            $property_gallery = array(get_the_post_thumbnail_url($property_id, 'large'));
-                        }
-                        if (empty($property_gallery)) {
-                            $property_gallery = array($theme_uri . '/images/resource/property-1.jpg');
-                        }
 
                         $property_terms = array();
                         if (! empty($property_taxonomy) && taxonomy_exists($property_taxonomy)) {
                             $property_terms = wp_get_post_terms($property_id, $property_taxonomy, array('fields' => 'names'));
+                            
                             if (is_wp_error($property_terms)) {
                                 $property_terms = array();
                             }
@@ -333,10 +331,11 @@ get_header();
                         <div class="property-block col-xl-4 col-lg-6 col-md-6 col-sm-12">
                             <div class="inner-box">
                                 <div class="image-box">
-                                    <?php $main_gallery_image = is_array($property_gallery) ? $property_gallery[0] : $property_gallery;
-                                    ?>
-                                    
-                                    <figure class="image"><img src="<?php echo $main_gallery_image["url"]; ?>" alt="<?php echo esc_attr(get_the_title()); ?>"></figure>
+                                    <div class="single-item-carousel owl-carousel owl-theme">
+                                        <?php foreach($property_gallery as $image) : ?>
+                                            <figure class="image"><img src="<?php echo esc_url($image['url']); ?>" alt="<?php echo esc_attr($image['alt']); ?>"></figure>
+                                        <?php endforeach; ?>
+                                    </div>
                                     <?php if (! empty($property_status)) : ?>
                                         <span class="for"><?php echo esc_html(strtoupper($property_status[0])); ?></span>
                                     <?php endif; ?>
@@ -355,7 +354,7 @@ get_header();
                                         </ul>
                                     <?php endif; ?>
                                     <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-                                    <div class="lucation"><i class="la la-map-marker"></i> <?php echo esc_html($property_location ?: 'Location not specified'); ?></div>
+                                    <div class="lucation"><i class="la la-map-marker"></i> <?php echo esc_html($property_location); ?></div>
                                     <ul class="property-info clearfix">
                                         <?php if (! empty($property_area)) : ?>
                                             <li><i class="flaticon-dimension"></i> <?php echo esc_html($property_area); ?></li>
