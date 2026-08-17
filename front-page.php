@@ -281,117 +281,109 @@ get_header();
             </div>
 
             <div class="row">
-                <!-- Property Block -->
-                <div class="property-block col-xl-4 col-lg-6 col-md-6 col-sm-12">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <div class="single-item-carousel owl-carousel owl-theme">
-                                <figure class="image"><img src="<?php echo $theme_uri; ?>/images/resource/property-1.jpg" alt=""></figure>
-                                <figure class="image"><img src="<?php echo $theme_uri; ?>/images/resource/property-2.jpg" alt=""></figure>
-                                <figure class="image"><img src="<?php echo $theme_uri; ?>/images/resource/property-3.jpg" alt=""></figure>
-                            </div>
-                            <span class="for">FOR SALE</span>
-                            <span class="featured">FEATURED</span>
-                            <ul class="info clearfix">
-                                <li><a href="properties.html"><i class="la la-calendar-minus-o"></i>2 Years Ago</a></li>
-                                <li><a href="agent-detail.html"><i class="la la-user-secret"></i>Ghaly Morca</a></li>
-                            </ul>
-                        </div>
-                        <div class="lower-content">
-                            <ul class="tags">
-                                <li><a href="property-detail.html">Apartment</a>,</li>
-                                <li><a href="property-detail.html">Bar</a>,</li>
-                                <li><a href="property-detail.html">House</a>,</li>
-                            </ul>
-                            <h3><a href="property-detail.html">Single House Near Orland Park.</a></h3>
-                            <div class="lucation"><i class="la la-map-marker"></i> Orland Park, IL 35785, Chicago, United State</div>
-                            <ul class="property-info clearfix">
-                                <li><i class="flaticon-dimension"></i> 356 Sq-Ft</li>
-                                <li><i class="flaticon-bed"></i> 4 Bedrooms</li>
-                                <li><i class="flaticon-car"></i> 2 Garage</li>
-                                <li><i class="flaticon-bathtub"></i> 3 Bathroom</li>
-                            </ul>
-                            <div class="property-price clearfix">
-                                <div class="read-more"><a href="property-detail.html" class="theme-btn">More Detail</a></div>
-                                <div class="price">$ 13,65,000</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <?php
+                $property_query_args = array(
+                    'post_type'      => 'property',
+                    'post_status'    => 'publish',
+                    'posts_per_page' => 3,
+                    'orderby'        => 'date',
+                    'order'          => 'DESC',
+                    'ignore_sticky_posts' => true,
+                    'no_found_rows'  => true,
+                );
 
-                <!-- Property Block -->
-                <div class="property-block col-xl-4 col-lg-6 col-md-6 col-sm-12">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <figure class="image"><img src="<?php echo $theme_uri; ?>/images/resource/property-2.jpg" alt=""></figure>
-                            <span class="for">FOR SALE</span>
-                            <span class="featured">FEATURED</span>
-                            <ul class="option-box">
-                                <li><a href="<?php echo $theme_uri; ?>/images/resource/property-1.jpg" class="lightbox-image" data-fancybox="property"><i class="la la-camera"></i></a></li>
-                                <li><a href="#"><i class="la la-heart"></i></a></li>
-                                <li><a href="#"><i class="la la-retweet"></i></a></li>
-                            </ul>
-                            <ul class="info clearfix">
-                                <li><a href="properties.html"><i class="la la-calendar-minus-o"></i>2 Years Ago</a></li>
-                                <li><a href="agent-detail.html"><i class="la la-user-secret"></i>Ghaly Morca</a></li>
-                            </ul>
-                        </div>
-                        <div class="lower-content">
-                            <ul class="tags">
-                                <li><a href="property-detail.html">Apartment</a>,</li>
-                                <li><a href="property-detail.html">Bar</a>,</li>
-                                <li><a href="property-detail.html">House</a>,</li>
-                            </ul>
-                            <h3><a href="property-detail.html">Apartment Morden 1243, W No.</a></h3>
-                            <div class="lucation"><i class="la la-map-marker"></i> Orland Park, IL 35785, Chicago, United State</div>
-                            <ul class="property-info clearfix">
-                                <li><i class="flaticon-dimension"></i> 356 Sq-Ft</li>
-                                <li><i class="flaticon-bed"></i> 4 Bedrooms</li>
-                                <li><i class="flaticon-car"></i> 2 Garage</li>
-                                <li><i class="flaticon-bathtub"></i> 3 Bathroom</li>
-                            </ul>
-                            <div class="property-price clearfix">
-                                <div class="read-more"><a href="property-detail.html" class="theme-btn">More Detail</a></div>
-                                <div class="price">$ 13,65,000</div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                $property_taxonomy = '';
+                if (taxonomy_exists('property-type')) {
+                    $property_taxonomy = 'property-type';
+                } elseif (! empty(get_object_taxonomies('property', 'names'))) {
+                    $property_taxonomy = get_object_taxonomies('property', 'names')[0];
+                }
 
-                <!-- Property Block -->
-                <div class="property-block col-xl-4 col-lg-6 col-md-6 col-sm-12">
-                    <div class="inner-box">
-                        <div class="image-box">
-                            <figure class="image"><img src="<?php echo $theme_uri; ?>/images/resource/property-3.jpg" alt=""></figure>
-                            <span class="for">FOR SALE</span>
-                            <span class="featured">FEATURED</span>
-                            <div class="video-link"><a href="https://www.youtube.com/watch?v=Fvae8nxzVz4" data-fancybox="gallery" data-caption=""><i class="icon la la-play-circle" aria-hidden="true"></i></a></div>
-                            <ul class="info clearfix">
-                                <li><a href="properties.html"><i class="la la-calendar-minus-o"></i>2 Years Ago</a></li>
-                                <li><a href="agent-detail.html"><i class="la la-user-secret"></i>Ghaly Morca</a></li>
-                            </ul>
-                        </div>
-                        <div class="lower-content">
-                            <ul class="tags">
-                                <li><a href="property-detail.html">Apartment</a>,</li>
-                                <li><a href="property-detail.html">Bar</a>,</li>
-                                <li><a href="property-detail.html">House</a>,</li>
-                            </ul>
-                            <h3><a href="property-detail.html">Great Home for Single fmaily</a></h3>
-                            <div class="lucation"><i class="la la-map-marker"></i> Orland Park, IL 35785, Chicago, United State</div>
-                            <ul class="property-info clearfix">
-                                <li><i class="flaticon-dimension"></i> 356 Sq-Ft</li>
-                                <li><i class="flaticon-bed"></i> 4 Bedrooms</li>
-                                <li><i class="flaticon-car"></i> 2 Garage</li>
-                                <li><i class="flaticon-bathtub"></i> 3 Bathroom</li>
-                            </ul>
-                            <div class="property-price clearfix">
-                                <div class="read-more"><a href="property-detail.html" class="theme-btn">More Detail</a></div>
-                                <div class="price">$ 13,65,000</div>
+                $property_query = new WP_Query($property_query_args);
+
+                if ($property_query->have_posts()) :
+                    while ($property_query->have_posts()) :
+                        $property_query->the_post();
+
+                        $property_id = get_the_ID();
+                        $property_status = get_field('property_status', $property_id);
+                        $property_location = get_field('property_location', $property_id);
+                        $property_price = get_field('property_price', $property_id);
+                        $property_area = get_field('property_area', $property_id);
+                        $property_bedrooms = get_field('property_bedrooms', $property_id);
+                        $property_garage = get_field('property_garage', $property_id);
+                        $property_bathroom = get_field('property_bathroom', $property_id);
+
+                        $property_gallery = get_field('property_gallery', $property_id);
+                        if (empty($property_gallery) && has_post_thumbnail($property_id)) {
+                            $property_gallery = array(get_the_post_thumbnail_url($property_id, 'large'));
+                        }
+                        if (empty($property_gallery)) {
+                            $property_gallery = array($theme_uri . '/images/resource/property-1.jpg');
+                        }
+
+                        $property_terms = array();
+                        if (! empty($property_taxonomy) && taxonomy_exists($property_taxonomy)) {
+                            $property_terms = wp_get_post_terms($property_id, $property_taxonomy, array('fields' => 'names'));
+                            if (is_wp_error($property_terms)) {
+                                $property_terms = array();
+                            }
+                        }
+                        ?>
+                        <div class="property-block col-xl-4 col-lg-6 col-md-6 col-sm-12">
+                            <div class="inner-box">
+                                <div class="image-box">
+                                    <?php $main_gallery_image = is_array($property_gallery) ? $property_gallery[0] : $property_gallery;
+                                    ?>
+                                    
+                                    <figure class="image"><img src="<?php echo $main_gallery_image["url"]; ?>" alt="<?php echo esc_attr(get_the_title()); ?>"></figure>
+                                    <?php if (! empty($property_status)) : ?>
+                                        <span class="for"><?php echo esc_html(strtoupper($property_status[0])); ?></span>
+                                    <?php endif; ?>
+                                    <span class="featured">FEATURED</span>
+                                    <ul class="info clearfix">
+                                        <li><a href="<?php the_permalink(); ?>"><i class="la la-calendar-minus-o"></i><?php echo esc_html(human_time_diff(get_post_time('U'), current_time('timestamp')) . ' ago'); ?></a></li>
+                                        <li><a href="<?php the_permalink(); ?>"><i class="la la-user-secret"></i><?php echo esc_html(get_the_author()); ?></a></li>
+                                    </ul>
+                                </div>
+                                <div class="lower-content">
+                                    <?php if (! empty($property_terms)) : ?>
+                                        <ul class="tags">
+                                            <?php foreach ($property_terms as $index => $term_name) : ?>
+                                                <li><?php echo esc_html($term_name); ?><?php echo $index < count($property_terms) - 1 ? ',' : ''; ?></li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    <?php endif; ?>
+                                    <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                                    <div class="lucation"><i class="la la-map-marker"></i> <?php echo esc_html($property_location ?: 'Location not specified'); ?></div>
+                                    <ul class="property-info clearfix">
+                                        <?php if (! empty($property_area)) : ?>
+                                            <li><i class="flaticon-dimension"></i> <?php echo esc_html($property_area); ?></li>
+                                        <?php endif; ?>
+                                        <?php if (! empty($property_bedrooms)) : ?>
+                                            <li><i class="flaticon-bed"></i> <?php echo esc_html($property_bedrooms); ?> </li>
+                                        <?php endif; ?>
+                                        <?php if (! empty($property_garage)) : ?>
+                                            <li><i class="flaticon-car"></i> <?php echo esc_html($property_garage); ?> </li>
+                                        <?php endif; ?>
+                                        <?php if (! empty($property_bathroom)) : ?>
+                                            <li><i class="flaticon-bathtub"></i> <?php echo esc_html($property_bathroom); ?> </li>
+                                        <?php endif; ?>
+                                    </ul>
+                                    <div class="property-price clearfix">
+                                        <div class="read-more"><a href="<?php the_permalink(); ?>" class="theme-btn">More Detail</a></div>
+                                        <div class="price"><?php echo esc_html($property_price ?: 'Price on request'); ?></div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
+                    <?php endwhile; ?>
+                    <?php wp_reset_postdata(); ?>
+                <?php else : ?>
+                    <div class="col-12 text-center">
+                        <p>No properties found.</p>
                     </div>
-                </div>
+                <?php endif; ?>
             </div>
 
             <div class="load-more-btn text-center">
