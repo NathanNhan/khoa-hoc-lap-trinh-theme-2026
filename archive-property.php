@@ -59,7 +59,7 @@
                         $property_image = get_template_directory_uri() . '/images/resource/property-9.jpg';
                     }
                     ?>
-                    <div class="property-block-four <?= ($index % 2 == 0) ? "style-two" : ""; ?>">
+                    <div class="property-block-four property-item <?= ($index % 2 == 0) ? "style-two" : ""; ?>" data-index="<?= esc_attr($index); ?>">
                         <div class="row">
                             <div class="image-column col-lg-6 col-md-12 col-sm-12">
                                 <div class="inner-column">
@@ -118,7 +118,7 @@
 
             <!-- Load More -->
             <div class="load-more-btn text-center">
-                <a href="#" class="theme-btn btn-style-two">Load More</a>
+                <a href="#" class="theme-btn btn-style-two js-load-more-properties">Load More</a>
             </div>
 
             <!-- Pagination -->
@@ -126,7 +126,43 @@
         </div>
     </section>
     <!--End Propery Modern View -->
+    <script> 
+        document.addEventListener("DOMContentLoaded", function() {
+            const items = Array.from(document.querySelectorAll(".property-item"));
+            const loadmoreBtn = document.querySelector(".js-load-more-properties");
 
+            if(!items.length || !loadmoreBtn) {
+                return;
+            }
 
+            const perPage = 2;
+            let visibleCount = 0;
+
+            const updateItems = function () {
+                items.forEach(function(item,index) {
+                    item.style.display = index < visibleCount ? '' : 'none';
+                });
+
+                if(visibleCount >= items.length) {
+                    loadmoreBtn.style.display = "none";
+                    return;
+                }
+
+                loadmoreBtn.style.display = "inline-block";
+            }
+
+            visibleCount = Math.min(visibleCount + perPage, items.length);
+            updateItems();
+
+            loadmoreBtn.addEventListener("click", function(event){
+                event.preventDefault(); 
+                visibleCount = Math.min(visibleCount + perPage, items.length);
+                updateItems();
+            })
+        })
+
+    </script>
+
+    
 
 <?php get_footer(); ?>
