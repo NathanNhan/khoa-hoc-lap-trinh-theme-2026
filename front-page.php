@@ -111,11 +111,11 @@ get_header();
                                     <div class="form-group col-lg-3 col-md-6 col-sm-12">
                                         <label>city</label>
                                         <select name="property_city" class="custom-select-box">
-                                            <option>Any</option>
-                                            <option>New York</option>
-                                            <option>Los Angeles</option>
-                                            <option>Chicago</option>
-                                            <option>Houston</option>
+                                            <option value="">Any</option>
+                                            <option value="New York">New York</option>
+                                            <option value="Los Angeles">Los Angeles</option>
+                                            <option value="Chicago">Chicago</option>
+                                            <option value="Houston">Houston</option>
                                         </select>
                                     </div>
 
@@ -124,11 +124,11 @@ get_header();
                                     <div class="form-group col-lg-3 col-md-6 col-sm-12">
                                         <label>Category</label>
                                         <select name="property_category" class="custom-select-box">
-                                            <option>Any</option>
-                                            <option>Apartment</option>
-                                            <option>Bar</option>
-                                            <option>House</option>
-                                            <option>Villa</option>
+                                            <option value="">Any</option>
+                                            <option value="apartment">Apartment</option>
+                                            <option value="bar">Bar</option>
+                                            <option value="house">House</option>
+                                            <option value="villa">Villa</option>
                                         </select>
                                     </div>
 

@@ -219,6 +219,72 @@ function willies_save_comment_rating($comment_id) {
 	}
 
 }
+function custom_property_search_filter($query) {
+	if ( is_admin() || ! $query->is_main_query() ) {
+		return;
+	}
+
+	$post_type = $query->get('post_type');
+	$is_property_query = $query->is_post_type_archive('property') || 'property' === $post_type;
+
+	if ( ! $is_property_query ) {
+		return;
+	}
+
+	$tax_query  = array('relation' => 'AND');
+	$meta_query = array('relation' => 'AND');
+
+		//1. Lọc theo city (Custom Field: property_city)
+		if ( ! empty( $_GET['property_city'] ) && 'Any' !== $_GET['property_city'] ) {
+			$meta_query[] = array( 
+				'key' => 'property_city',
+				'value' => sanitize_text_field( wp_unslash( $_GET['property_city'] ) ),
+				'compare' => '=',
+			);
+		}
+        //2. Lọc property theo status
+		if ( ! empty( $_GET['property_status'] ) ) {
+			//['sale']
+			$status_array = array_map(
+				'sanitize_text_field',
+				(array) wp_unslash( $_GET['property_status'] )
+			);
+			$status_query = array('relation' => 'OR');
+
+			foreach ( $status_array as $status ) {
+				if ( '' !== $status ) {
+					$status_query[] = array(
+						'key'     => 'property_status',
+						'value'   => $status,
+						'compare' => 'LIKE',
+					);
+				}
+			}
+
+			if ( count( $status_query ) > 1 ) {
+				$meta_query[] = $status_query;
+			}
+		}
+		//3. Lọc theo Property Type (Tax)
+		if ( ! empty( $_GET['property_category'] ) && 'Any' !== $_GET['property_category'] ) {
+			
+			$tax_query[] = array( 
+				'taxonomy' => 'property-type',
+				'field' => 'slug',
+				'terms' => sanitize_title( wp_unslash( $_GET['property_category'] ) ),
+			);
+		}
+
+		//Đặt lại tax query nếu có điều kiện
+		if(count($tax_query) > 1) {
+			$query->set('tax_query', $tax_query);
+		}
+		//Đặt lại meta query nếu có điều kiện
+		if(count($meta_query) > 1) {
+			$query->set('meta_query', $meta_query);
+		}
+}
+add_action('pre_get_posts', 'custom_property_search_filter');
 
 
 

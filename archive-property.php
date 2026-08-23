@@ -18,17 +18,11 @@
     <section class="property-modern-view">
         <div class="auto-container">
             <?php
-            $property_query = new WP_Query(array(
-                'post_type'      => 'property',
-                'post_status'    => 'publish',
-                'posts_per_page' => -1,
-                'orderby'        => 'date',
-                'order'          => 'DESC',
-            ));
+            // 
 
-            if ($property_query->have_posts()) :
+            if (have_posts()) :
                 $index = 1;
-                while ($property_query->have_posts()) : $property_query->the_post();
+                while (have_posts()) : the_post();
                     $property_id = get_the_ID();
                     $property_title = get_the_title();
                     $property_location = get_field('property_location', $property_id);
