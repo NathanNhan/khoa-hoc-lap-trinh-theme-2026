@@ -149,6 +149,46 @@ function willies_scripts() {
 }
 add_action( 'wp_enqueue_scripts', 'willies_scripts' );
 
+function willies_admin_assets() {
+	if ( ! is_page_template( 'custom-template/submit-property.php' ) ) {
+		return;
+	}
+
+	$admin_styles = array(
+		'willies-admin-animate'        => '/assets/admin/css/animate.css',
+		'willies-admin-bootstrap'     => '/assets/admin/css/bootstrap.css',
+		'willies-admin-dropzone'      => '/assets/admin/css/dropzone.css',
+		'willies-admin-flaticon'      => '/assets/admin/css/flaticon.css',
+		'willies-admin-jquery-ui'     => '/assets/admin/css/jquery-ui.css',
+		'willies-admin-line-awesome'  => '/assets/admin/css/line-awesome.css',
+		'willies-admin-pe-icon'      => '/assets/admin/css/pe-icon-7-stroke.css',
+		'willies-admin-responsive'   => '/assets/admin/css/responsive.css',
+		'willies-admin-main-style'    => '/assets/admin/css/style.css',
+	);
+
+	foreach ( $admin_styles as $handle => $src ) {
+		wp_enqueue_style( $handle, get_template_directory_uri() . $src, array(), _S_VERSION );
+	}
+
+	$admin_scripts = array(
+		'willies-admin-appear'     => '/assets/admin/js/appear.js',
+		'willies-admin-bootstrap'  => '/assets/admin/js/bootstrap.min.js',
+		'willies-admin-dropzone'   => '/assets/admin/js/dropzone.js',
+		'willies-admin-jquery-ui'  => '/assets/admin/js/jquery-ui.js',
+		'willies-admin-jquery'     => '/assets/admin/js/jquery.js',
+		'willies-admin-popper'     => '/assets/admin/js/popper.min.js',
+		'willies-admin-script'     => '/assets/admin/js/script.js',
+		'willies-admin-wow'        => '/assets/admin/js/wow.js',
+	);
+
+	wp_enqueue_script( 'jquery' );
+
+	foreach ( $admin_scripts as $handle => $src ) {
+		wp_enqueue_script( $handle, get_template_directory_uri() . $src, array( 'jquery' ), _S_VERSION, true );
+	}
+}
+add_action( 'wp_enqueue_scripts', 'willies_admin_assets', 20 );
+
 /**
  * Implement the Custom Header feature.
  */
