@@ -20,6 +20,8 @@ if ('POST' === $_SERVER['REQUEST_METHOD'] && isset($_POST['willies_submit_proper
 		$form_errors[] = __('The form security check failed. Please try again.', 'willies');
 	}
 
+	
+
 	$title          = isset($_POST['property_title']) ? sanitize_text_field(wp_unslash($_POST['property_title'])) : '';
 	$property_type  = isset($_POST['property_type']) ? sanitize_text_field(wp_unslash($_POST['property_type'])) : '';
 	$location       = isset($_POST['property_location']) ? sanitize_text_field(wp_unslash($_POST['property_location'])) : '';
@@ -34,6 +36,7 @@ if ('POST' === $_SERVER['REQUEST_METHOD'] && isset($_POST['willies_submit_proper
 	$contact_name   = isset($_POST['agent_name']) ? sanitize_text_field(wp_unslash($_POST['agent_name'])) : '';
 	$contact_email  = isset($_POST['agent_email']) ? sanitize_email(wp_unslash($_POST['agent_email'])) : '';
 	$contact_phone  = isset($_POST['agent_phone']) ? sanitize_text_field(wp_unslash($_POST['agent_phone'])) : '';
+	
 
 	if ('' === $title) {
 		$form_errors[] = __('Please enter a property title.', 'willies');
@@ -106,6 +109,37 @@ if ('POST' === $_SERVER['REQUEST_METHOD'] && isset($_POST['willies_submit_proper
 				if (! is_wp_error($attachment_id)) {
 					set_post_thumbnail($property_id, $attachment_id);
 				}
+			}
+
+			//update property gallery media
+			if(!empty($_FILES['property_gallery']['name'][0])) {
+				//Bước 1: Gọi các thư viện có sẵn wordpress để upload hình ảnh
+				require_once ABSPATH . 'wp-admin/includes/file.php';
+				require_once ABSPATH . 'wp-admin/includes/media.php';
+				require_once ABSPATH . 'wp-admin/includes/image.php';
+                //Bước 2: Khai báo biến gallery_id là mảng rổng
+				$gallery_ids = [];
+				//Bước 3: Đi vòng lặp vào từng hình ảnh để dùng hàm media_handle_upload up hình ảnh lên trên media wordpress
+				foreach($_FILES['property_gallery']['name'] as $key => $name) {
+					$_FILES['image'] = [
+						'name' => $_FILES['property_gallery']['name'][$key],
+						'type' => $_FILES['property_gallery']['type'][$key],
+						'tmp_name' => $_FILES['property_gallery']['tmp_name'][$key],
+						'error'  => $_FILES['property_gallery']['error'][$key],
+						'size'   => $_FILES['property_gallery']['size'][$key]
+					];
+                    //Bước 4: Up thành công trả về id của hình ảnh đó
+					$image_id = media_handle_upload('image', $property_id);
+                    // Bước 5: Lưu ID hình ảnh vừa upload vào trong biến gallery id
+					if(!is_wp_error( $image_id )) {
+						$gallery_ids[] = $image_id;
+					}
+
+				}
+
+				//Bước 6:cập nhật vào field gallery cho property tương ứng
+				update_field('property_gallery', $gallery_ids, $property_id);
+
 			}
 
 			$redirect_url = add_query_arg('property_submitted', '1', get_permalink());
@@ -243,11 +277,27 @@ $property_terms = taxonomy_exists('property-type') ? get_terms(
 									<div class="form-group col-lg-12">
 										<div id="myDropZone" class="dropzone dropzone-design">
 											<label class="dz-default dz-message" style="display:block; cursor:pointer;">
-												<span><?php esc_html_e('Drop files here to upload or browse', 'willies'); ?></span>
-												<input type="file" name="property_image" accept="image/*" style="display:none;">
+												<span><?php esc_html_e('Drop files here to upload or browse for featured image', 'willies'); ?></span>
+												<input id="featured_img" type="file" name="property_image" accept="image/*" style="display:none;">
+
 											</label>
+											<img id="previewImage" src="" alt="Ảnh xem trước" style="max-width: 300px; display:none; margin: 0 auto;"  />
 										</div>
 									</div>
+
+									<div class="form-group col-lg-12">
+										<div id="myDropZone" class="dropzone dropzone-design">
+											<label class="dz-default dz-message" style="display:block; cursor:pointer;">
+												<span><?php esc_html_e('Drop files here to upload or browse for gallery', 'willies'); ?></span>
+												<input id="gallery_img" type="file" name="property_gallery[]" accept="image/*" style="display:none;" multiple>
+											</label>
+											<div class="previewContainer" id="previewContainer">
+
+											</div>
+										</div>
+									</div>
+
+									
 								</div>
 
 								<div class="title">
@@ -290,5 +340,65 @@ $property_terms = taxonomy_exists('property-type') ? get_terms(
 		</div>
 	</div>
 </section>
+
+<script>
+	//xử lý preview 1 hình ảnh 
+	const inputFeaturedImage = document.getElementById('featured_img');
+	const previewImage = document.getElementById('previewImage');
+
+	inputFeaturedImage.addEventListener('change', function(event) {
+		const file = event.target.files[0];
+		//Kiểm tra xem người dùng đã chọn file hay chưa
+		if(file) {
+			const reader = new FileReader();
+			//khi file dc đọc thành công
+			reader.onload = function(e) {
+				previewImage.src = e.target.result;
+				previewImage.style.display = 'block';
+			}
+			//Đọc file dưới dạng chuỗi data url
+			reader.readAsDataURL(file);
+		} else {
+			//Ẩn ảnh nếu không có file nào dc chọn
+			previewImage.src=""; 
+			previewImage.style.display = 'none';
+		}
+	})
+	//Xử lý preview nhiều hình ảnh
+	const inputGalleryImg = document.getElementById('gallery_img');
+	const previewContainer = document.getElementById('previewContainer');
+
+	inputGalleryImg.addEventListener('change', function(event) {
+		//xóa sách ảnh cũ nếu có
+		previewContainer.innerHTML = ''; 
+
+		const files = event.target.files;
+
+		//Kiểm tra nếu có file dc chọn
+		if(files && files.length > 0) {
+			//chuyển đổi fileList thành Array để lặp từng file
+			Array.from(files).forEach(file => {
+				//Kiểm tra định dạng file phải là hình ảnh 
+				//'image/jpeg; image/png'
+				if(!file.type.startsWith('image/')) return;
+				//sử dụng phương pháp URL.createObjectURL
+				const imageURL = URL.createObjectURL(file);
+
+				//Tạo thể img mới cho từng hình ảnh 
+				const img = document.createElement("img");
+				img.src = imageURL;
+				img.classList.add('preview-item');
+
+				//Giải phóng bộ nhớ khi tải ảnh xong 
+				img.onload = function() {
+					URL.revokeObjectURL(imageURL);
+				}
+
+				//Thêm thẻ img vào vùng chứa
+				previewContainer.appendChild(img);
+			})
+		}
+	})
+</script>
 
 <?php get_footer(); ?>

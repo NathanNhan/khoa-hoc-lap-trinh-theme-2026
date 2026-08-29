@@ -25,3 +25,19 @@ Nicolas Gallagher and Jonathan Neal https://necolas.github.io/normalize.css/
 /*--------------------------------------------------------------
 >>> TABLE OF CONTENTS:
 ----------------------------------------------------------------
+
+//custom css for gallery
+*/
+#previewContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.preview-item {
+    max-width: 150px;
+    max-height: 150px;
+    object-fit: cover;
+}
