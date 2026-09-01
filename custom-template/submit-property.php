@@ -10,6 +10,11 @@ if (! defined('ABSPATH')) {
 	exit;
 }
 
+if(!is_user_logged_in()) {
+	wp_redirect(home_url('/signin')); // Redirect to login page if user is not logged in
+	exit;
+}
+
 $form_errors = array();
 $submitted   = false;
 

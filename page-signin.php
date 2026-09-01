@@ -87,6 +87,7 @@ get_header();
 									<label for="account-option-1"><?php esc_html_e( 'Remember me', 'willies' ); ?></label>
 								</div>
 							</div>
+					
 							<div class="pull-right">
 								<div class="form-group no-margin">
 									<button class="theme-btn btn-style-one" type="submit" name="submit-form">
@@ -98,6 +99,9 @@ get_header();
 
 						<div class="form-group">
 							<a href="<?php echo esc_url( wp_lostpassword_url() ); ?>" class="psw"><?php esc_html_e( 'Lost your password?', 'willies' ); ?></a>
+						</div>
+						<div class="form-group">
+							<a href="<?php echo esc_url( home_url('/register') ); ?>" class="register"><?php esc_html_e( 'Register', 'willies' ); ?></a>
 						</div>
 					</form>
 				</div>
