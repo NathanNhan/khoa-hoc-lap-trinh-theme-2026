@@ -138,12 +138,81 @@ add_action( 'widgets_init', 'willies_widgets_init' );
  * Enqueue scripts and styles.
  */
 function willies_scripts() {
-	wp_enqueue_style( 'willies-style', get_stylesheet_uri(), array(), _S_VERSION );
+	$theme_uri = get_template_directory_uri();
+
+	$styles = array(
+		'willies-bootstrap'              => '/assets/css/bootstrap.css',
+		'willies-animate'                => '/assets/css/animate.css',
+		'willies-flaticon'               => '/assets/css/flaticon.css',
+		'willies-line-awesome'           => '/assets/css/line-awesome.css',
+		'willies-jquery-ui'              => '/assets/css/jquery-ui.css',
+		'willies-owl'                    => '/assets/css/owl.css',
+		'willies-fancybox'               => '/assets/css/jquery.fancybox.min.css',
+		'willies-revolution-settings'    => '/assets/plugins/revolution/css/settings.css',
+		'willies-revolution-layers'      => '/assets/plugins/revolution/css/layers.css',
+		'willies-revolution-navigation'  => '/assets/plugins/revolution/css/navigation.css',
+		'willies-color-switcher'         => '/assets/css/color-switcher-design.css',
+		'willies-main-style'             => '/assets/css/style.css',
+		'willies-responsive'             => '/assets/css/responsive.css',
+		'willies-color-theme'            => '/assets/css/color-themes/default-theme.css',
+	);
+
+	foreach ( $styles as $handle => $src ) {
+		wp_enqueue_style( $handle, $theme_uri . $src, array(), _S_VERSION );
+	}
+
+	wp_enqueue_style( 'willies-style', get_stylesheet_uri(), array( 'willies-main-style' ), _S_VERSION );
 	wp_style_add_data( 'willies-style', 'rtl', 'replace' );
 
-	wp_enqueue_script( 'willies-navigation', get_template_directory_uri() . '/js/navigation.js', array(), _S_VERSION, true );
+	wp_enqueue_script( 'jquery' );
+	wp_add_inline_script( 'jquery', 'window.$ = window.jQuery;', 'after' );
+	wp_enqueue_script( 'willies-popper', $theme_uri . '/assets/js/popper.min.js', array(), _S_VERSION, true );
+	wp_enqueue_script( 'willies-bootstrap', $theme_uri . '/assets/js/bootstrap.min.js', array( 'jquery', 'willies-popper' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-revolution-tools', $theme_uri . '/assets/plugins/revolution/js/jquery.themepunch.tools.min.js', array( 'jquery' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-revolution', $theme_uri . '/assets/plugins/revolution/js/jquery.themepunch.revolution.min.js', array( 'jquery', 'willies-revolution-tools' ), _S_VERSION, true );
 
-	wp_enqueue_script( 'willies-custom-js', get_template_directory_uri() . '/assets/js/custom.js', array(), _S_VERSION, true );
+	$revolution_extensions = array(
+		'actions',
+		'carousel',
+		'kenburn',
+		'layeranimation',
+		'migration',
+		'navigation',
+		'parallax',
+		'slideanims',
+		'video',
+	);
+	$revolution_script_dependencies = array( 'jquery', 'willies-revolution' );
+
+	foreach ( $revolution_extensions as $extension ) {
+		$extension_handle = 'willies-revolution-' . $extension;
+		$revolution_script_dependencies[] = $extension_handle;
+
+		wp_enqueue_script(
+			$extension_handle,
+			$theme_uri . '/assets/plugins/revolution/js/extensions/revolution.extension.' . $extension . '.min.js',
+			array( 'jquery', 'willies-revolution' ),
+			_S_VERSION,
+			true
+		);
+	}
+
+	wp_enqueue_script( 'willies-main-slider', $theme_uri . '/assets/js/main-slider-script.js', $revolution_script_dependencies, _S_VERSION, true );
+	wp_enqueue_script( 'willies-jquery-ui', $theme_uri . '/assets/js/jquery-ui.js', array( 'jquery' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-fancybox', $theme_uri . '/assets/js/jquery.fancybox.js', array( 'jquery' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-owl', $theme_uri . '/assets/js/owl.js', array( 'jquery' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-wow', $theme_uri . '/assets/js/wow.js', array( 'jquery' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-isotope', $theme_uri . '/assets/js/isotope.js', array( 'jquery' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-appear', $theme_uri . '/assets/js/appear.js', array( 'jquery' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-color-settings', $theme_uri . '/assets/js/color-settings.js', array( 'jquery' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-validate', $theme_uri . '/assets/js/validate.js', array( 'jquery' ), _S_VERSION, true );
+	wp_enqueue_script( 'willies-script', $theme_uri . '/assets/js/script.js', array( 'jquery', 'willies-owl', 'willies-validate' ), _S_VERSION, true );
+
+	wp_enqueue_script( 'willies-navigation', $theme_uri . '/js/navigation.js', array(), _S_VERSION, true );
+
+	if ( is_page_template( 'custom-template/submit-property.php' ) ) {
+		wp_enqueue_script( 'willies-custom-js', $theme_uri . '/assets/js/custom.js', array(), _S_VERSION, true );
+	}
 
 	if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
 		wp_enqueue_script( 'comment-reply' );
@@ -326,7 +395,20 @@ function custom_property_search_filter($query) {
 			$query->set('meta_query', $meta_query);
 		}
 }
-add_action('pre_get_posts', 'custom_property_search_filter');
+add_action( 'pre_get_posts', 'custom_property_search_filter' );
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 

@@ -1,25 +1,27 @@
 //xử lý preview 1 hình ảnh 
 const inputFeaturedImage = document.getElementById('featured_img');
 const previewImage = document.getElementById('previewImage');
+if (inputFeaturedImage) {
 
-inputFeaturedImage.addEventListener('change', function (event) {
-    const file = event.target.files[0];
-    //Kiểm tra xem người dùng đã chọn file hay chưa
-    if (file) {
-        const reader = new FileReader();
-        //khi file dc đọc thành công
-        reader.onload = function (e) {
-            previewImage.src = e.target.result;
-            previewImage.style.display = 'block';
+    inputFeaturedImage.addEventListener('change', function (event) {
+        const file = event.target.files[0];
+        //Kiểm tra xem người dùng đã chọn file hay chưa
+        if (file) {
+            const reader = new FileReader();
+            //khi file dc đọc thành công
+            reader.onload = function (e) {
+                previewImage.src = e.target.result;
+                previewImage.style.display = 'block';
+            }
+            //Đọc file dưới dạng chuỗi data url
+            reader.readAsDataURL(file);
+        } else {
+            //Ẩn ảnh nếu không có file nào dc chọn
+            previewImage.src = "";
+            previewImage.style.display = 'none';
         }
-        //Đọc file dưới dạng chuỗi data url
-        reader.readAsDataURL(file);
-    } else {
-        //Ẩn ảnh nếu không có file nào dc chọn
-        previewImage.src = "";
-        previewImage.style.display = 'none';
-    }
-})
+    })
+}
 //Xử lý preview nhiều hình ảnh
 const inputGalleryImg = document.getElementById('gallery_img');
 const previewContainer = document.getElementById('previewContainer');

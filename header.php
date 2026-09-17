@@ -4,18 +4,6 @@
 <head>
 <meta charset="utf-8">
 <title>Willies - Real Estate HTML Template | Home Page 01</title>
-<!-- Stylesheets -->
-<link href="<?php echo get_template_directory_uri(); ?>/assets/css/bootstrap.css" rel="stylesheet">
-<link href="<?php echo get_template_directory_uri(); ?>/assets/plugins/revolution/css/settings.css" rel="stylesheet" type="text/css"><!-- REVOLUTION SETTINGS STYLES -->
-<link href="<?php echo get_template_directory_uri(); ?>/assets/plugins/revolution/css/layers.css" rel="stylesheet" type="text/css"><!-- REVOLUTION LAYERS STYLES -->
-<link href="<?php echo get_template_directory_uri(); ?>/assets/plugins/revolution/css/navigation.css" rel="stylesheet" type="text/css"><!-- REVOLUTION NAVIGATION STYLES -->
-<link href="<?php echo get_template_directory_uri(); ?>/assets/css/style.css" rel="stylesheet">
-<link href="<?php echo get_template_directory_uri(); ?>/assets/css/responsive.css" rel="stylesheet">
-<!--Color Switcher Mockup-->
-<link href="<?php echo get_template_directory_uri(); ?>/assets/css/color-switcher-design.css" rel="stylesheet">
-<!--Color Themes-->
-<link id="theme-color-file" href="<?php echo get_template_directory_uri(); ?>/assets/css/color-themes/default-theme.css" rel="stylesheet">
-
 <link rel="shortcut icon" href="<?php echo get_template_directory_uri(); ?>/assets/images/favicon.png" type="image/x-icon">
 <link rel="icon" href="<?php echo get_template_directory_uri(); ?>/assets/images/favicon.png" type="image/x-icon">
 <!-- Responsive -->
